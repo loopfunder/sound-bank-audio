@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a009",
+  "title": "Water Droplet Plink",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "Python 48 kHz Minnaert bubble chirp synth",
+    "notes": "Original single water droplet cavity impact with upward pitch-bent resonance and soft basin echo.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "87552fd0bc80cefc6736156618b5f2432553fd231ba22df8baefd192fe3864ae",
+      "bytes": 36524,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a009-water-droplet-plink.wav"
+    }
+  ]
+}
