@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a010",
+  "title": "Brass Coin Drop",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "Python 48 kHz inharmonic brass plate modal synth",
+    "notes": "Original four-bounce brass coin drop with circular metallic overtone shimmer.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "b003ee4bc1cda4742fc9caf214c85fbc81935abf901e29afd058d99850ca2c78",
+      "bytes": 65324,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a010-brass-coin-drop.wav"
+    }
+  ]
+}
