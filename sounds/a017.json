@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a017",
+  "title": "Apothecary Bottles, Light Double Tap",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "Hand-tuned modal bottle synthesis",
+    "notes": "Original PCM of two thick-walled bottles touching, then rebounding once. Distinct inharmonic modes, brief contact grain and short reflections are synthesized without source recordings.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "80b5ed2f70ed45424add408d5ab032ce2300cd6843577c888b7522b52cdef457",
+      "bytes": 345644,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a017-apothecary-double-tap.wav"
+    }
+  ]
+}
