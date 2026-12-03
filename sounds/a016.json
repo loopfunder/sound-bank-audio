@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a016",
+  "title": "Oak Door, Brass Catch",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "Procedural hinge, latch and chamber synthesis",
+    "notes": "An original unrecorded oak door close: hinge movement, a sprung catch and a weighted frame strike with a brief settling tick and short interior response. All layers were synthesized locally.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "b3744f761e0e701fe19bbaed9fc9b3227e55be4126718a77893cf644f442a1d1",
+      "bytes": 368684,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a016.wav"
+    }
+  ]
+}
