@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a002",
+  "title": "Brass Harbor Bell",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "sound-bank-audio-dsp-v1",
+    "notes": "Inharmonic five-partial brass bell synthesized at 44.1 kHz.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "e27594d26b5e425381787079f68e7defb9f733fc3a54f6d1c1c14fc4edb46dd6",
+      "bytes": 154394,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a002.wav"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a003",
+  "title": "Rainstorm on Tin Roof",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "sound-bank-audio-dsp-v1",
+    "notes": "Filtered rainfall noise bed with 28 resonant metallic droplet pings.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "e51312e62897f997cee7c1f01fb6c526e0949b487de9e56a6f5809272ba88cf6",
+      "bytes": 247004,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a003.wav"
+    }
+  ]
+}

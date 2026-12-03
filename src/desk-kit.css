@@ -1,0 +1,5 @@
+/* Keep long contributed titles readable in grid and flex layouts. */
+:where(body, main, section, article, header, div, h1, h2, h3, h4, p, li, a, button, strong, span, dd, output) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}

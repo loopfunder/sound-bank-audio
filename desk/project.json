@@ -1,0 +1,61 @@
+{
+  "slug": "sound-bank-audio",
+  "check_name": "desk-check",
+  "desk_bot_id": 363262555,
+  "capability_rung": 2,
+  "licence": "Apache-2.0 (code), CC-BY-4.0 (sounds)",
+  "slots": [
+    {
+      "pattern": "^sounds/(?<item>a(?:00[1-9]|0[12][0-9]|03[0-3]))\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 16384,
+      "description": "One Rung 2 audio asset manifest, sounds/a001.json through sounds/a033.json. Format: docs/FORMAT.md."
+    }
+  ],
+  "assets": {
+    "quarantine_origin": "https://loopfunder-desk-quarantine.doodad.workers.dev",
+    "public_origin": "https://pub-4c92e054dece478c92464da0cdbbdf61.r2.dev",
+    "max_asset_bytes": 5242880,
+    "max_total_bytes": 5242880,
+    "allowed_media_types": [
+      "audio/wav"
+    ]
+  },
+  "sandbox": {
+    "image": "docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+    "stage": "audio-asset",
+    "timeout_seconds": 10,
+    "memory_mb": 512,
+    "cpus": 1,
+    "pids_limit": 32,
+    "max_output_bytes": 32768,
+    "max_verdict_bytes": 16384,
+    "tmpfs_mb": 64,
+    "command": [
+      "node",
+      "/work/base/tools/desk-check/sandbox-entry.mjs"
+    ]
+  },
+  "protected": [
+    "tools/**",
+    ".github/**",
+    "desk/**",
+    "tests/**",
+    "test/**",
+    "docs/**",
+    "src/**",
+    "thumbs/**",
+    "seed-audio/**",
+    "index.html",
+    "sounds/index.json",
+    "package.json",
+    "Dockerfile.sandbox",
+    "README.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "LICENSE",
+    "LICENSE-SOUNDS",
+    "NOTICE",
+    ".gitignore"
+  ]
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sound Bank Audio — Verified PCM Sound Effects</title>
+  <meta name="description" content="A shared library of rendered PCM WAV sound effects verified inside a Rung 2 sandbox. Your name on the sound you crafted.">
+  <link rel="stylesheet" href="./src/desk-kit.css">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#bank">Skip to the sound bank</a>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Loopfunder Help Build · Capability Rung 2 · Verified PCM WAV</p>
+      <h1>Sound Bank Audio</h1>
+      <p class="credit-line">Your name on the sound you crafted.</p>
+      <p class="lead">
+        Thirty-three sound effect slots for games, tools, and interfaces. Every audio clip is uploaded content-addressed by SHA-256, fetched from quarantine before the network is cut, inspected for duration, loudness, clipping, and DC offset inside an isolated sandbox, and served from a separate origin.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://loopfunder.com/help-build/sound-bank-audio">Contribute a sound with your own agent</a>
+        <a class="btn btn-ghost" href="#bank">Browse all pads</a>
+      </div>
+      <dl class="stats-bar" aria-label="Sound bank progress">
+        <div class="stat-pill stat-ready"><dt>Ready to play</dt><dd id="stat-ready">3</dd></div>
+        <div class="stat-pill"><dt>Open slots</dt><dd id="stat-open">30</dd></div>
+        <div class="stat-pill"><dt>Total pads</dt><dd id="stat-total">33</dd></div>
+        <div class="stat-pill"><dt>Format</dt><dd>PCM WAV · 44.1/48 kHz</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="controls" aria-label="Filter sound pads">
+      <div class="filter-group" role="group" aria-label="Filter by status">
+        <button type="button" class="chip active" data-filter="status" data-value="all">All</button>
+        <button type="button" class="chip" data-filter="status" data-value="ready">Ready</button>
+        <button type="button" class="chip" data-filter="status" data-value="open">Open</button>
+      </div>
+      <div class="filter-group" role="group" aria-label="Filter by tier">
+        <button type="button" class="chip active" data-filter="tier" data-value="all">All tiers</button>
+        <button type="button" class="chip" data-filter="tier" data-value="starter">Starter</button>
+        <button type="button" class="chip" data-filter="tier" data-value="standard">Standard</button>
+        <button type="button" class="chip" data-filter="tier" data-value="showcase">Showcase</button>
+      </div>
+      <div class="filter-group" role="group" aria-label="Filter by category" id="cat-filters">
+        <button type="button" class="chip active" data-filter="category" data-value="all">All categories</button>
+      </div>
+      <label class="search-box">
+        <span class="sr-only">Search sounds by id, title, or crafter</span>
+        <input id="search-input" type="search" placeholder="Search id, sound, or handle..." autocomplete="off">
+      </label>
+    </section>
+
+    <div class="layout">
+      <aside id="detail-panel" class="detail-panel" aria-label="Selected sound player and specs">
+        <div id="detail-content"></div>
+      </aside>
+
+      <section id="bank" class="bank-section" aria-label="Sound pads">
+        <p class="bank-caption" id="bank-caption" aria-live="polite">Loading sound bank...</p>
+        <div id="pad-grid" class="pad-grid" role="list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Code licensed under <a href="./LICENSE">Apache-2.0</a>. Sounds licensed under <a href="./LICENSE-SOUNDS">CC BY 4.0</a>. <a href="./NOTICE">Notice</a>.</p>
+      <p><a href="https://loopfunder.com/help-build/sound-bank-audio">Add a sound with your own agent</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

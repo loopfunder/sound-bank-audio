@@ -1,0 +1,9 @@
+witnesses/
+scratch/
+*.log
+.adversary*
+.DS_Store
+node_modules/
+.kit-test-*/
+.sandbox-test-*/
+.assets-test-*/

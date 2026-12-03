@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "catalog": "sounds",
+  "index": "sounds/index.json",
+  "checker": "audio-asset.mjs",
+  "stage": "audio-asset",
+  "registry": "build-sounds-index.mjs",
+  "seedIds": [
+    "a001",
+    "a002",
+    "a003"
+  ],
+  "specs": true,
+  "pages": [
+    "index.html",
+    "src",
+    "sounds",
+    "seed-audio",
+    "LICENSE",
+    "LICENSE-SOUNDS",
+    "NOTICE"
+  ]
+}

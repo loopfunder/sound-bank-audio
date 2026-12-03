@@ -1,0 +1,43 @@
+{
+  "item_id": "a015",
+  "title": "Success Triad Bloom",
+  "brief": "Success Triad Bloom (UI, Starter tier).\n\nAn uplifting three-note triad signaling a milestone or saved work item without overstaying its welcome.\n\nUpload a rendered PCM WAV file (44100 or 48000 Hz, 16/24/32-bit integer or 32-bit float, 1–2 channels, 350–1100 ms) to quarantine via POST /api/desk?action=stage_asset&lease=<lease>, then commit the small JSON manifest at sounds/a015.json.\nYour name on the sound you crafted.",
+  "acceptance": "1. Manifest at sounds/a015.json follows loopfunder-asset-manifest-v1 with role \"primary-audio\", licence CC-BY-4.0, and provenance.attested_original = true.\n2. Quarantined WAV matches manifest sha256 and exact bytes (<= 5 MB).\n3. PCM WAV sample rate 44100 or 48000 Hz, 1–2 channels, duration 350..1100 ms.\n4. Peak between -18 and -0.5 dBFS (no silence, no clipping), estimated loudness -28..-10 LUFS, DC offset <= 0.02.",
+  "slot_path": "sounds/a015.json",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "tier": "starter",
+    "category": "UI",
+    "sample_rates": [
+      44100,
+      48000
+    ],
+    "max_channels": 2,
+    "min_duration_ms": 350,
+    "max_duration_ms": 1100,
+    "min_peak_dbfs": -18,
+    "max_peak_dbfs": -0.5,
+    "min_lufs": -28,
+    "max_lufs": -10,
+    "max_dc_offset": 0.02,
+    "max_asset_bytes": 5242880
+  },
+  "detail": {
+    "summary": "An uplifting three-note triad signaling a milestone or saved work item without overstaying its welcome.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 8,
+      "model": "light",
+      "why": "Arpeggiated major triad with gentle release."
+    },
+    "preview": "thumbs/slot-a015.svg",
+    "needs": [
+      "PCM WAV (44.1 kHz or 48 kHz, 350–1100 ms)",
+      "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+      "Zero clipping, DC offset <= 0.02",
+      "Provenance manifest at sounds/a015.json"
+    ]
+  }
+}

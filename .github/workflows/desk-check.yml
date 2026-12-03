@@ -1,0 +1,117 @@
+# Managed by the shared desk kit (Rung 2 binary assets + sandboxed check). Require this reviewed workflow in the merge policy.
+name: desk-check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desk-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  desk-check:
+    name: desk-check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Require the default branch
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if [[ "$BASE_REF" != "$DEFAULT_BRANCH" ]]; then
+            echo 'REJECTED: the pull request must target the default branch'
+            exit 1
+          fi
+
+      - name: Check out trusted code from the event base
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Pull pinned sandbox image before cutting network
+        run: |
+          set -euo pipefail
+          IMAGE="$(node -e 'const fs=require("fs");const p=JSON.parse(fs.readFileSync("base/desk/project.json","utf8"));const img=p.sandbox&&p.sandbox.image;if(!/^[a-z0-9][a-z0-9._\/-]*(?::[A-Za-z0-9._-]+)?@sha256:[0-9a-f]{64}$/.test(img||"")){process.exit(1);}console.log(img);')"
+          docker pull --quiet "$IMAGE"
+
+      - name: Fetch the merge snapshot as data
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          FETCH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]] || exit 1
+          auth="$(printf 'x-access-token:%s' "$FETCH_TOKEN" | base64 -w 0)"
+          echo "::add-mask::$auth"
+          stop="$(openssl rand -hex 16)"
+          echo "::stop-commands::$stop"
+          git init --quiet --bare "$RUNNER_TEMP/pr.git"
+          timeout --signal=KILL 20s git -C "$RUNNER_TEMP/pr.git" \
+            -c "http.extraheader=AUTHORIZATION: basic $auth" fetch -q --no-tags --depth=2 \
+            --filter=blob:limit=16385 "$REPO_URL" "+refs/pull/$PR_NUMBER/merge:refs/heads/main"
+          git -C "$RUNNER_TEMP/pr.git" symbolic-ref HEAD refs/heads/main
+          mkdir -m 700 "$RUNNER_TEMP/scratch"
+          echo "::$stop::"
+
+      - name: Bind the snapshot to this event and gate the manifest
+        env:
+          EVENT_BASE: ${{ github.event.pull_request.base.sha }}
+          EVENT_HEAD: ${{ github.event.pull_request.head.sha }}
+          EVENT_MERGE: ${{ github.sha }}
+          GIT_NO_LAZY_FETCH: '1'
+          GIT_ALLOW_PROTOCOL: ''
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_AUTHOR_ID: ${{ github.event.pull_request.user.id }}
+          PR_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          PR_BASE_REPO: ${{ github.repository }}
+          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+          stop="$(openssl rand -hex 16)"
+          echo "::stop-commands::$stop"
+          node base/tools/desk-check/gate.mjs --repo "$RUNNER_TEMP/pr.git" \
+            --project base/desk/project.json --kit base/desk/kit.json --out "$RUNNER_TEMP/scratch" \
+            --base "$EVENT_BASE" --head "$EVENT_HEAD" --merge "$EVENT_MERGE"
+          echo "::$stop::"
+
+      - name: Fetch only manifest-listed hashes from quarantine and verify SHA-256 before cutting network
+        run: |
+          set -euo pipefail
+          stop="$(openssl rand -hex 16)"
+          echo "::stop-commands::$stop"
+          unset GITHUB_STEP_SUMMARY GITHUB_ENV GITHUB_PATH GITHUB_OUTPUT
+          node base/tools/desk-check/assets-fetch.mjs \
+            --project base/desk/project.json \
+            --gate "$RUNNER_TEMP/scratch/gate.json" \
+            --out "$RUNNER_TEMP/scratch"
+          echo "::$stop::"
+
+      - name: Run binary inspectors inside a secret-free network-free sandbox
+        run: |
+          set -euo pipefail
+          stop="$(openssl rand -hex 16)"
+          echo "::stop-commands::$stop"
+          unset GITHUB_STEP_SUMMARY GITHUB_ENV GITHUB_PATH GITHUB_OUTPUT
+          node base/tools/desk-check/sandbox.mjs \
+            --project base/desk/project.json \
+            --gate "$RUNNER_TEMP/scratch/gate.json" \
+            --base base \
+            --out "$RUNNER_TEMP/scratch" \
+            --mode docker
+          echo "::$stop::"
+
+      - name: Verdict
+        if: always()
+        run: node base/tools/desk-check/final.mjs --out "$RUNNER_TEMP/scratch" --stage audio-asset --verify-gate --verify-sandbox

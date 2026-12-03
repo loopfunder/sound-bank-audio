@@ -1,0 +1,1722 @@
+{
+  "project": "sound-bank-audio",
+  "capability_rung": 2,
+  "public_origin": "https://pub-4c92e054dece478c92464da0cdbbdf61.r2.dev",
+  "total": 33,
+  "ready": 3,
+  "open": 30,
+  "sounds": [
+    {
+      "id": "a001",
+      "title": "Crisp Wooden UI Click",
+      "slot_title": "Crisp Wooden UI Click",
+      "category": "UI",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "sounds/a001.json",
+      "spec": {
+        "tier": "starter",
+        "category": "UI",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 150,
+        "max_duration_ms": 600,
+        "min_peak_dbfs": -18,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A tactile wooden interface click with fast attack and clean decay. As the starter seed, it demonstrates clean headroom, zero DC offset, and crisp envelope shaping for short UI cues.",
+      "effort": {
+        "minutes": 5,
+        "model": "light",
+        "why": "Short damped transient with warm wood resonance around 900 Hz."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 150–600 ms)",
+        "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a001.json"
+      ],
+      "preview": "thumbs/a001.svg",
+      "status": "ready",
+      "audio": {
+        "author": "sound-bank-audio",
+        "seed": true,
+        "title": "Crisp Wooden UI Click",
+        "licence": "CC-BY-4.0",
+        "provenance": {
+          "origin": "synthesized",
+          "generator": "sound-bank-audio-dsp-v1",
+          "notes": "Deterministic woody damped transient synthesized at 44.1 kHz.",
+          "attested_original": true
+        },
+        "sha256": "1e8bb9b90f1bd6489e0a602716db00db2c1d500fad6fc91086fc7b4e9116190b",
+        "bytes": 22976,
+        "media_type": "audio/wav",
+        "filename": "a001.wav",
+        "audio_url": "./seed-audio/a001.wav",
+        "stats": {
+          "sha256": "1e8bb9b90f1bd6489e0a602716db00db2c1d500fad6fc91086fc7b4e9116190b",
+          "bytes": 22976,
+          "duration_ms": 260,
+          "sample_rate": 44100,
+          "channels": 1,
+          "bits_per_sample": 16,
+          "peak_dbfs": -2.85,
+          "lufs": -18.72,
+          "dc_offset": 0,
+          "zcr_hz": 880769,
+          "crest_db": 15.18,
+          "envelope_cv": 1.072,
+          "active_windows": 12,
+          "spectral_flatness": 0.003,
+          "waveform": [
+            0.498,
+            0.72,
+            0.633,
+            0.559,
+            0.52,
+            0.459,
+            0.431,
+            0.379,
+            0.351,
+            0.336,
+            0.302,
+            0.285,
+            0.256,
+            0.239,
+            0.228,
+            0.206,
+            0.192,
+            0.177,
+            0.17,
+            0.156,
+            0.143,
+            0.132,
+            0.126,
+            0.115,
+            0.107,
+            0.103,
+            0.095,
+            0.087,
+            0.083,
+            0.077,
+            0.072,
+            0.067,
+            0.063,
+            0.058,
+            0.055,
+            0.052,
+            0.048,
+            0.045,
+            0.043,
+            0.04,
+            0.037,
+            0.035,
+            0.032,
+            0.031,
+            0.029,
+            0.027,
+            0.025,
+            0.024,
+            0.022,
+            0.021,
+            0.019,
+            0.018,
+            0.017,
+            0.016,
+            0.015,
+            0.014,
+            0.013,
+            0.012,
+            0.012,
+            0.011,
+            0.01,
+            0.01,
+            0.009,
+            0.008
+          ]
+        }
+      }
+    },
+    {
+      "id": "a002",
+      "title": "Brass Harbor Bell",
+      "slot_title": "Brass Harbor Bell",
+      "category": "Musical",
+      "tier": "standard",
+      "points": 3,
+      "slot_path": "sounds/a002.json",
+      "spec": {
+        "tier": "standard",
+        "category": "Musical",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 900,
+        "max_duration_ms": 2600,
+        "min_peak_dbfs": -15,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -26,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "min_crest_db": 4.5,
+        "min_env_cv": 0.08,
+        "min_active_windows": 4,
+        "max_flatness": 0.35,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A resonant brass bell strike with realistic inharmonic partials and shimmer decay. Sets the standard-tier bar for layered metallic synthesis.",
+      "effort": {
+        "minutes": 15,
+        "model": "standard",
+        "why": "Inharmonic metallic partial stack with distinct decay curves per overtone."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 900–2600 ms)",
+        "Loudness -26 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a002.json"
+      ],
+      "preview": "thumbs/a002.svg",
+      "status": "ready",
+      "audio": {
+        "author": "sound-bank-audio",
+        "seed": true,
+        "title": "Brass Harbor Bell",
+        "licence": "CC-BY-4.0",
+        "provenance": {
+          "origin": "synthesized",
+          "generator": "sound-bank-audio-dsp-v1",
+          "notes": "Inharmonic five-partial brass bell synthesized at 44.1 kHz.",
+          "attested_original": true
+        },
+        "sha256": "e27594d26b5e425381787079f68e7defb9f733fc3a54f6d1c1c14fc4edb46dd6",
+        "bytes": 154394,
+        "media_type": "audio/wav",
+        "filename": "a002.wav",
+        "audio_url": "./seed-audio/a002.wav",
+        "stats": {
+          "sha256": "e27594d26b5e425381787079f68e7defb9f733fc3a54f6d1c1c14fc4edb46dd6",
+          "bytes": 154394,
+          "duration_ms": 1750,
+          "sample_rate": 44100,
+          "channels": 1,
+          "bits_per_sample": 16,
+          "peak_dbfs": -2.85,
+          "lufs": -19.44,
+          "dc_offset": 0,
+          "zcr_hz": 505714,
+          "crest_db": 15.9,
+          "envelope_cv": 0.873,
+          "active_windows": 15,
+          "spectral_flatness": 0,
+          "waveform": [
+            0.72,
+            0.638,
+            0.595,
+            0.588,
+            0.553,
+            0.509,
+            0.443,
+            0.429,
+            0.391,
+            0.37,
+            0.346,
+            0.326,
+            0.312,
+            0.292,
+            0.267,
+            0.259,
+            0.244,
+            0.234,
+            0.214,
+            0.198,
+            0.189,
+            0.177,
+            0.171,
+            0.16,
+            0.152,
+            0.141,
+            0.132,
+            0.127,
+            0.123,
+            0.115,
+            0.109,
+            0.102,
+            0.094,
+            0.089,
+            0.086,
+            0.082,
+            0.077,
+            0.074,
+            0.069,
+            0.066,
+            0.063,
+            0.06,
+            0.057,
+            0.054,
+            0.051,
+            0.048,
+            0.046,
+            0.044,
+            0.042,
+            0.039,
+            0.037,
+            0.035,
+            0.034,
+            0.033,
+            0.031,
+            0.029,
+            0.028,
+            0.026,
+            0.025,
+            0.024,
+            0.021,
+            0.014,
+            0.009,
+            0.004
+          ]
+        }
+      }
+    },
+    {
+      "id": "a003",
+      "title": "Rainstorm on Tin Roof",
+      "slot_title": "Rainstorm on Tin Roof",
+      "category": "Nature",
+      "tier": "showcase",
+      "points": 6,
+      "slot_path": "sounds/a003.json",
+      "spec": {
+        "tier": "showcase",
+        "category": "Nature",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 2000,
+        "max_duration_ms": 5000,
+        "min_peak_dbfs": -15,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -11,
+        "max_dc_offset": 0.02,
+        "min_crest_db": 4.5,
+        "min_env_cv": 0.08,
+        "min_active_windows": 4,
+        "min_flatness": 0.01,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "An atmospheric rainstorm on corrugated tin combining filtered rainfall hiss with resonant droplet impacts. Anchors the showcase tier for textured environmental Foley.",
+      "effort": {
+        "minutes": 35,
+        "model": "heavy",
+        "why": "Multi-band filtered noise bed layered with stochastic metallic raindrop pings."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 2000–5000 ms)",
+        "Loudness -28 to -11 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a003.json"
+      ],
+      "preview": "thumbs/a003.svg",
+      "status": "ready",
+      "audio": {
+        "author": "sound-bank-audio",
+        "seed": true,
+        "title": "Rainstorm on Tin Roof",
+        "licence": "CC-BY-4.0",
+        "provenance": {
+          "origin": "synthesized",
+          "generator": "sound-bank-audio-dsp-v1",
+          "notes": "Filtered rainfall noise bed with 28 resonant metallic droplet pings.",
+          "attested_original": true
+        },
+        "sha256": "e51312e62897f997cee7c1f01fb6c526e0949b487de9e56a6f5809272ba88cf6",
+        "bytes": 247004,
+        "media_type": "audio/wav",
+        "filename": "a003.wav",
+        "audio_url": "./seed-audio/a003.wav",
+        "stats": {
+          "sha256": "e51312e62897f997cee7c1f01fb6c526e0949b487de9e56a6f5809272ba88cf6",
+          "bytes": 247004,
+          "duration_ms": 2800,
+          "sample_rate": 44100,
+          "channels": 1,
+          "bits_per_sample": 16,
+          "peak_dbfs": -2.85,
+          "lufs": -18.94,
+          "dc_offset": 0,
+          "zcr_hz": 4092857,
+          "crest_db": 15.4,
+          "envelope_cv": 0.193,
+          "active_windows": 16,
+          "spectral_flatness": 0.0186,
+          "waveform": [
+            0.048,
+            0.088,
+            0.377,
+            0.27,
+            0.483,
+            0.294,
+            0.582,
+            0.3,
+            0.7,
+            0.278,
+            0.116,
+            0.365,
+            0.117,
+            0.528,
+            0.178,
+            0.588,
+            0.249,
+            0.683,
+            0.369,
+            0.101,
+            0.407,
+            0.486,
+            0.38,
+            0.121,
+            0.56,
+            0.143,
+            0.682,
+            0.184,
+            0.372,
+            0.268,
+            0.489,
+            0.259,
+            0.083,
+            0.598,
+            0.206,
+            0.078,
+            0.72,
+            0.143,
+            0.372,
+            0.456,
+            0.251,
+            0.584,
+            0.488,
+            0.118,
+            0.691,
+            0.131,
+            0.383,
+            0.16,
+            0.479,
+            0.39,
+            0.598,
+            0.37,
+            0.104,
+            0.676,
+            0.555,
+            0.384,
+            0.194,
+            0.479,
+            0.282,
+            0.111,
+            0.581,
+            0.607,
+            0.307,
+            0.045
+          ]
+        }
+      }
+    },
+    {
+      "id": "a004",
+      "title": "Soft Toggle Switch On",
+      "slot_title": "Soft Toggle Switch On",
+      "category": "UI",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "sounds/a004.json",
+      "spec": {
+        "tier": "starter",
+        "category": "UI",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 150,
+        "max_duration_ms": 600,
+        "min_peak_dbfs": -18,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A gentle mechanical toggle switch snapping into the active position, suited for dashboards and mobile controls.",
+      "effort": {
+        "minutes": 5,
+        "model": "light",
+        "why": "Two-part micro-click with upward pitch cue."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 150–600 ms)",
+        "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a004.json"
+      ],
+      "preview": "thumbs/slot-a004.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a005",
+      "title": "Soft Toggle Switch Off",
+      "slot_title": "Soft Toggle Switch Off",
+      "category": "UI",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "sounds/a005.json",
+      "spec": {
+        "tier": "starter",
+        "category": "UI",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 150,
+        "max_duration_ms": 600,
+        "min_peak_dbfs": -18,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "The companion downward click for turning a switch off, slightly darker and softer than the activation cue.",
+      "effort": {
+        "minutes": 5,
+        "model": "light",
+        "why": "Paired downward transient click."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 150–600 ms)",
+        "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a005.json"
+      ],
+      "preview": "thumbs/slot-a005.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a006",
+      "title": "Warm Notification Chime",
+      "slot_title": "Warm Notification Chime",
+      "category": "UI",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "sounds/a006.json",
+      "spec": {
+        "tier": "starter",
+        "category": "UI",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 250,
+        "max_duration_ms": 900,
+        "min_peak_dbfs": -18,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A calm two-note chime indicating a completed action without startling the listener.",
+      "effort": {
+        "minutes": 8,
+        "model": "light",
+        "why": "Two-note fifth interval with bell envelope."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 250–900 ms)",
+        "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a006.json"
+      ],
+      "preview": "thumbs/slot-a006.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a007",
+      "title": "Muted Error Thud",
+      "slot_title": "Muted Error Thud",
+      "category": "UI",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "sounds/a007.json",
+      "spec": {
+        "tier": "starter",
+        "category": "UI",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 180,
+        "max_duration_ms": 700,
+        "min_peak_dbfs": -18,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A restrained low thud signaling a blocked action or invalid form input cleanly without grating distortion.",
+      "effort": {
+        "minutes": 6,
+        "model": "light",
+        "why": "Low-frequency damped pulse avoiding harsh buzz."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 180–700 ms)",
+        "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a007.json"
+      ],
+      "preview": "thumbs/slot-a007.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a008",
+      "title": "Single Gravel Footstep",
+      "slot_title": "Single Gravel Footstep",
+      "category": "Foley",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "sounds/a008.json",
+      "spec": {
+        "tier": "starter",
+        "category": "Foley",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 180,
+        "max_duration_ms": 700,
+        "min_peak_dbfs": -18,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -30,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "min_crest_db": 4.5,
+        "min_env_cv": 0.08,
+        "min_active_windows": 4,
+        "min_flatness": 0.01,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "One crisp boot step crunching on dry gravel, useful as a building block for walking cycles.",
+      "effort": {
+        "minutes": 8,
+        "model": "light",
+        "why": "Band-passed granular burst with heel-toe envelope."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 180–700 ms)",
+        "Loudness -30 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a008.json"
+      ],
+      "preview": "thumbs/slot-a008.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a009",
+      "title": "Water Droplet Plink",
+      "slot_title": "Water Droplet Plink",
+      "category": "Foley",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "sounds/a009.json",
+      "spec": {
+        "tier": "starter",
+        "category": "Foley",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 200,
+        "max_duration_ms": 800,
+        "min_peak_dbfs": -18,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -30,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A single water droplet falling into a still basin, characterized by a fast upward frequency chirp.",
+      "effort": {
+        "minutes": 8,
+        "model": "light",
+        "why": "Upward pitch-swept sine bubble resonance."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 200–800 ms)",
+        "Loudness -30 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a009.json"
+      ],
+      "preview": "thumbs/slot-a009.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a010",
+      "title": "Brass Coin Drop",
+      "slot_title": "Brass Coin Drop",
+      "category": "Mechanical",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "sounds/a010.json",
+      "spec": {
+        "tier": "starter",
+        "category": "Mechanical",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 250,
+        "max_duration_ms": 900,
+        "min_peak_dbfs": -18,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A small brass coin striking a wooden table and settling after two brief bounces.",
+      "effort": {
+        "minutes": 8,
+        "model": "light",
+        "why": "High-frequency metallic ring with two micro-bounces."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 250–900 ms)",
+        "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a010.json"
+      ],
+      "preview": "thumbs/slot-a010.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a011",
+      "title": "Camera Shutter Click",
+      "slot_title": "Camera Shutter Click",
+      "category": "Mechanical",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "sounds/a011.json",
+      "spec": {
+        "tier": "starter",
+        "category": "Mechanical",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 180,
+        "max_duration_ms": 650,
+        "min_peak_dbfs": -18,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A crisp analog camera shutter snap capturing both the opening mirror slap and closing curtain.",
+      "effort": {
+        "minutes": 8,
+        "model": "light",
+        "why": "Tight double-curtain mechanical snap."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 180–650 ms)",
+        "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a011.json"
+      ],
+      "preview": "thumbs/slot-a011.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a012",
+      "title": "Plucked Harp String",
+      "slot_title": "Plucked Harp String",
+      "category": "Musical",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "sounds/a012.json",
+      "spec": {
+        "tier": "starter",
+        "category": "Musical",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 350,
+        "max_duration_ms": 1200,
+        "min_peak_dbfs": -18,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "min_crest_db": 4.5,
+        "min_env_cv": 0.08,
+        "min_active_windows": 4,
+        "max_flatness": 0.35,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A single concert harp string plucked cleanly in the middle register with natural high-frequency damping.",
+      "effort": {
+        "minutes": 8,
+        "model": "light",
+        "why": "Karplus-Strong plucked waveguide decay."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 350–1200 ms)",
+        "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a012.json"
+      ],
+      "preview": "thumbs/slot-a012.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a013",
+      "title": "Wooden Marimba Note",
+      "slot_title": "Wooden Marimba Note",
+      "category": "Musical",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "sounds/a013.json",
+      "spec": {
+        "tier": "starter",
+        "category": "Musical",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 300,
+        "max_duration_ms": 1100,
+        "min_peak_dbfs": -18,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "min_crest_db": 4.5,
+        "min_env_cv": 0.08,
+        "min_active_windows": 4,
+        "max_flatness": 0.35,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A warm rosewood marimba bar struck with a yarn mallet, carrying a short mallet knock and woody bloom.",
+      "effort": {
+        "minutes": 8,
+        "model": "light",
+        "why": "Fundamental plus 4x overtone with soft mallet strike."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 300–1100 ms)",
+        "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a013.json"
+      ],
+      "preview": "thumbs/slot-a013.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a014",
+      "title": "Crisp Paper Flip",
+      "slot_title": "Crisp Paper Flip",
+      "category": "Foley",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "sounds/a014.json",
+      "spec": {
+        "tier": "starter",
+        "category": "Foley",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 200,
+        "max_duration_ms": 800,
+        "min_peak_dbfs": -18,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -30,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "min_crest_db": 4.5,
+        "min_env_cv": 0.08,
+        "min_active_windows": 4,
+        "min_flatness": 0.01,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A single thick book page turning briskly with a soft flutter at the end.",
+      "effort": {
+        "minutes": 8,
+        "model": "light",
+        "why": "Swept high-pass noise burst mimicking card stock."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 200–800 ms)",
+        "Loudness -30 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a014.json"
+      ],
+      "preview": "thumbs/slot-a014.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a015",
+      "title": "Success Triad Bloom",
+      "slot_title": "Success Triad Bloom",
+      "category": "UI",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "sounds/a015.json",
+      "spec": {
+        "tier": "starter",
+        "category": "UI",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 350,
+        "max_duration_ms": 1100,
+        "min_peak_dbfs": -18,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "An uplifting three-note triad signaling a milestone or saved work item without overstaying its welcome.",
+      "effort": {
+        "minutes": 8,
+        "model": "light",
+        "why": "Arpeggiated major triad with gentle release."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 350–1100 ms)",
+        "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a015.json"
+      ],
+      "preview": "thumbs/slot-a015.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a016",
+      "title": "Wooden Door Latch and Shut",
+      "slot_title": "Wooden Door Latch and Shut",
+      "category": "Foley",
+      "tier": "standard",
+      "points": 2,
+      "slot_path": "sounds/a016.json",
+      "spec": {
+        "tier": "standard",
+        "category": "Foley",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 450,
+        "max_duration_ms": 1800,
+        "min_peak_dbfs": -16,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A solid oak door swinging shut with a brass latch click followed by a low timber thud.",
+      "effort": {
+        "minutes": 15,
+        "model": "standard",
+        "why": "Three distinct mechanical phases: latch click, frame thump, bolt settle."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 450–1800 ms)",
+        "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a016.json"
+      ],
+      "preview": "thumbs/slot-a016.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a017",
+      "title": "Glass Bottle Clink",
+      "slot_title": "Glass Bottle Clink",
+      "category": "Foley",
+      "tier": "standard",
+      "points": 2,
+      "slot_path": "sounds/a017.json",
+      "spec": {
+        "tier": "standard",
+        "category": "Foley",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 400,
+        "max_duration_ms": 1600,
+        "min_peak_dbfs": -16,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "Two thick glass apothecary bottles tapping lightly together with a clear ringing decay.",
+      "effort": {
+        "minutes": 15,
+        "model": "standard",
+        "why": "Narrow high-Q glassy formants with subtle double tap."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 400–1600 ms)",
+        "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a017.json"
+      ],
+      "preview": "thumbs/slot-a017.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a018",
+      "title": "Heavy Iron Gate Creak",
+      "slot_title": "Heavy Iron Gate Creak",
+      "category": "Mechanical",
+      "tier": "standard",
+      "points": 3,
+      "slot_path": "sounds/a018.json",
+      "spec": {
+        "tier": "standard",
+        "category": "Mechanical",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 800,
+        "max_duration_ms": 2400,
+        "min_peak_dbfs": -16,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A weathered wrought-iron garden gate swinging slowly on dry hinges with organic stick-slip grain.",
+      "effort": {
+        "minutes": 20,
+        "model": "standard",
+        "why": "Stick-slip FM friction curve sweeping through resonant hinge modes."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 800–2400 ms)",
+        "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a018.json"
+      ],
+      "preview": "thumbs/slot-a018.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a019",
+      "title": "Match Strike and Flare",
+      "slot_title": "Match Strike and Flare",
+      "category": "Foley",
+      "tier": "standard",
+      "points": 2,
+      "slot_path": "sounds/a019.json",
+      "spec": {
+        "tier": "standard",
+        "category": "Foley",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 500,
+        "max_duration_ms": 1900,
+        "min_peak_dbfs": -16,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "min_crest_db": 4.5,
+        "min_env_cv": 0.08,
+        "min_active_windows": 4,
+        "min_flatness": 0.01,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A wooden safety match scraping across the striker strip and blooming into a brief warm flame.",
+      "effort": {
+        "minutes": 15,
+        "model": "standard",
+        "why": "Gritty friction scrape transitioning into warm crackle."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 500–1900 ms)",
+        "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a019.json"
+      ],
+      "preview": "thumbs/slot-a019.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a020",
+      "title": "Ceramic Cup Shatter",
+      "slot_title": "Ceramic Cup Shatter",
+      "category": "Foley",
+      "tier": "standard",
+      "points": 3,
+      "slot_path": "sounds/a020.json",
+      "spec": {
+        "tier": "standard",
+        "category": "Foley",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 600,
+        "max_duration_ms": 2200,
+        "min_peak_dbfs": -16,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A stoneware mug hitting a tile floor and scattering into a brief cascade of settling ceramic shards.",
+      "effort": {
+        "minutes": 20,
+        "model": "standard",
+        "why": "Initial impact burst followed by cascading high-pitched shard bounces."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 600–2200 ms)",
+        "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a020.json"
+      ],
+      "preview": "thumbs/slot-a020.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a021",
+      "title": "Taut Bowstring Twang",
+      "slot_title": "Taut Bowstring Twang",
+      "category": "Musical",
+      "tier": "standard",
+      "points": 2,
+      "slot_path": "sounds/a021.json",
+      "spec": {
+        "tier": "standard",
+        "category": "Musical",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 500,
+        "max_duration_ms": 1800,
+        "min_peak_dbfs": -16,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "min_crest_db": 4.5,
+        "min_env_cv": 0.08,
+        "min_active_windows": 4,
+        "max_flatness": 0.35,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A wooden longbow string releasing an arrow with a taut low twang and quick air whip.",
+      "effort": {
+        "minutes": 15,
+        "model": "standard",
+        "why": "Downward pitch bend on plucked string plus brief air whoosh."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 500–1800 ms)",
+        "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a021.json"
+      ],
+      "preview": "thumbs/slot-a021.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a022",
+      "title": "Pressurized Steam Release",
+      "slot_title": "Pressurized Steam Release",
+      "category": "Mechanical",
+      "tier": "standard",
+      "points": 2,
+      "slot_path": "sounds/a022.json",
+      "spec": {
+        "tier": "standard",
+        "category": "Mechanical",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 700,
+        "max_duration_ms": 2200,
+        "min_peak_dbfs": -16,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "min_crest_db": 4.5,
+        "min_env_cv": 0.08,
+        "min_active_windows": 4,
+        "min_flatness": 0.01,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A brass boiler relief valve snapping open and venting a short plume of pressurized steam.",
+      "effort": {
+        "minutes": 15,
+        "model": "standard",
+        "why": "Sharp valve pop into sweeping filtered hiss."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 700–2200 ms)",
+        "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a022.json"
+      ],
+      "preview": "thumbs/slot-a022.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a023",
+      "title": "Pocket Coin Cascade",
+      "slot_title": "Pocket Coin Cascade",
+      "category": "Mechanical",
+      "tier": "standard",
+      "points": 3,
+      "slot_path": "sounds/a023.json",
+      "spec": {
+        "tier": "standard",
+        "category": "Mechanical",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 700,
+        "max_duration_ms": 2400,
+        "min_peak_dbfs": -16,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A handful of metal coins spilling onto a counter with natural overlapping clinks and settling spins.",
+      "effort": {
+        "minutes": 20,
+        "model": "standard",
+        "why": "Overlapping metallic clinks with staggered timing and stereo spread."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 700–2400 ms)",
+        "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a023.json"
+      ],
+      "preview": "thumbs/slot-a023.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a024",
+      "title": "Brass Compass Lid Snap",
+      "slot_title": "Brass Compass Lid Snap",
+      "category": "Mechanical",
+      "tier": "standard",
+      "points": 2,
+      "slot_path": "sounds/a024.json",
+      "spec": {
+        "tier": "standard",
+        "category": "Mechanical",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 400,
+        "max_duration_ms": 1500,
+        "min_peak_dbfs": -16,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A hinged pocket compass snapping shut with a tidy brass latch ping.",
+      "effort": {
+        "minutes": 15,
+        "model": "standard",
+        "why": "Precision spring catch plus tiny brass resonance."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 400–1500 ms)",
+        "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a024.json"
+      ],
+      "preview": "thumbs/slot-a024.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a025",
+      "title": "Industrial Relay Clack",
+      "slot_title": "Industrial Relay Clack",
+      "category": "Mechanical",
+      "tier": "standard",
+      "points": 2,
+      "slot_path": "sounds/a025.json",
+      "spec": {
+        "tier": "standard",
+        "category": "Mechanical",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 400,
+        "max_duration_ms": 1400,
+        "min_peak_dbfs": -16,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A heavy electrical panel relay engaging with a decisive metallic clack and brief transformer hum.",
+      "effort": {
+        "minutes": 15,
+        "model": "standard",
+        "why": "Electromagnetic coil hum tailing a crisp solenoid slam."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 400–1400 ms)",
+        "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a025.json"
+      ],
+      "preview": "thumbs/slot-a025.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a026",
+      "title": "Distant Rolling Thunder",
+      "slot_title": "Distant Rolling Thunder",
+      "category": "Nature",
+      "tier": "standard",
+      "points": 3,
+      "slot_path": "sounds/a026.json",
+      "spec": {
+        "tier": "standard",
+        "category": "Nature",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 1200,
+        "max_duration_ms": 3000,
+        "min_peak_dbfs": -16,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "min_crest_db": 4.5,
+        "min_env_cv": 0.08,
+        "min_active_windows": 4,
+        "min_flatness": 0.01,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A low distant thunderclap rolling across hills with organic sub-bass swells and fading rumbles.",
+      "effort": {
+        "minutes": 20,
+        "model": "standard",
+        "why": "Low-passed brown-noise rumble with multi-peak valley echoes."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 1200–3000 ms)",
+        "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a026.json"
+      ],
+      "preview": "thumbs/slot-a026.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a027",
+      "title": "Singing Bowl Strike",
+      "slot_title": "Singing Bowl Strike",
+      "category": "Musical",
+      "tier": "standard",
+      "points": 2,
+      "slot_path": "sounds/a027.json",
+      "spec": {
+        "tier": "standard",
+        "category": "Musical",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 1000,
+        "max_duration_ms": 2800,
+        "min_peak_dbfs": -16,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -10,
+        "max_dc_offset": 0.02,
+        "min_crest_db": 4.5,
+        "min_env_cv": 0.08,
+        "min_active_windows": 4,
+        "max_flatness": 0.35,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A bronze singing bowl struck with a felt mallet, unfolding into slow shimmering harmonic beats.",
+      "effort": {
+        "minutes": 18,
+        "model": "standard",
+        "why": "Closely spaced beating partials producing gentle acoustic tremolo."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 1000–2800 ms)",
+        "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a027.json"
+      ],
+      "preview": "thumbs/slot-a027.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a028",
+      "title": "Coastal Surf Swell and Wash",
+      "slot_title": "Coastal Surf Swell and Wash",
+      "category": "Nature",
+      "tier": "showcase",
+      "points": 5,
+      "slot_path": "sounds/a028.json",
+      "spec": {
+        "tier": "showcase",
+        "category": "Nature",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 2200,
+        "max_duration_ms": 5000,
+        "min_peak_dbfs": -15,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -11,
+        "max_dc_offset": 0.02,
+        "min_crest_db": 4.5,
+        "min_env_cv": 0.08,
+        "min_active_windows": 4,
+        "min_flatness": 0.01,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A full ocean wave rolling onto a shingle beach, cresting with frothy spray and retreating over pebbles.",
+      "effort": {
+        "minutes": 35,
+        "model": "heavy",
+        "why": "Dynamic low-pass sweep shaping wave crest, foam crash, and pebble retreat."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 2200–5000 ms)",
+        "Loudness -28 to -11 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a028.json"
+      ],
+      "preview": "thumbs/slot-a028.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a029",
+      "title": "Clockwork Pendulum and Escapement",
+      "slot_title": "Clockwork Pendulum and Escapement",
+      "category": "Mechanical",
+      "tier": "showcase",
+      "points": 6,
+      "slot_path": "sounds/a029.json",
+      "spec": {
+        "tier": "showcase",
+        "category": "Mechanical",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 2200,
+        "max_duration_ms": 5000,
+        "min_peak_dbfs": -15,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -11,
+        "max_dc_offset": 0.02,
+        "min_crest_db": 4.5,
+        "min_env_cv": 0.08,
+        "min_active_windows": 4,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A grandfather clock escapement ticking steadily inside a resonant mahogany case with subtle brass gear motion.",
+      "effort": {
+        "minutes": 40,
+        "model": "heavy",
+        "why": "Precise tick-tock asymmetry over subtle wooden case resonance and gear whirr."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 2200–5000 ms)",
+        "Loudness -28 to -11 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a029.json"
+      ],
+      "preview": "thumbs/slot-a029.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a030",
+      "title": "Blacksmith Forge Ambience",
+      "slot_title": "Blacksmith Forge Ambience",
+      "category": "Foley",
+      "tier": "showcase",
+      "points": 6,
+      "slot_path": "sounds/a030.json",
+      "spec": {
+        "tier": "showcase",
+        "category": "Foley",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 2200,
+        "max_duration_ms": 5000,
+        "min_peak_dbfs": -15,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -11,
+        "max_dc_offset": 0.02,
+        "min_crest_db": 4.5,
+        "min_env_cv": 0.08,
+        "min_active_windows": 4,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "A vivid workshop vignette combining glowing coal crackle, leather bellows breath, and a clear anvil strike.",
+      "effort": {
+        "minutes": 45,
+        "model": "heavy",
+        "why": "Bellows airflow, crackling coal bed, and distant anvil ring layered cleanly."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 2200–5000 ms)",
+        "Loudness -28 to -11 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a030.json"
+      ],
+      "preview": "thumbs/slot-a030.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a031",
+      "title": "Hollow Limestone Cave Wind",
+      "slot_title": "Hollow Limestone Cave Wind",
+      "category": "Nature",
+      "tier": "showcase",
+      "points": 5,
+      "slot_path": "sounds/a031.json",
+      "spec": {
+        "tier": "showcase",
+        "category": "Nature",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 2200,
+        "max_duration_ms": 5000,
+        "min_peak_dbfs": -15,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -11,
+        "max_dc_offset": 0.02,
+        "min_crest_db": 4.5,
+        "min_env_cv": 0.08,
+        "min_active_windows": 4,
+        "min_flatness": 0.01,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "Deep drifting airflow through a limestone cavern with eerie whistling formants and subtle drip echoes.",
+      "effort": {
+        "minutes": 35,
+        "model": "heavy",
+        "why": "Slow resonant bandpass modulation mimicking subterranean air currents."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 2200–5000 ms)",
+        "Loudness -28 to -11 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a031.json"
+      ],
+      "preview": "thumbs/slot-a031.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a032",
+      "title": "Forest Dawn Chorus Snippet",
+      "slot_title": "Forest Dawn Chorus Snippet",
+      "category": "Nature",
+      "tier": "showcase",
+      "points": 7,
+      "slot_path": "sounds/a032.json",
+      "spec": {
+        "tier": "showcase",
+        "category": "Nature",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 2500,
+        "max_duration_ms": 5000,
+        "min_peak_dbfs": -15,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -11,
+        "max_dc_offset": 0.02,
+        "min_crest_db": 4.5,
+        "min_env_cv": 0.08,
+        "min_active_windows": 4,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "Early morning woodland ambience weaving distinct melodic bird calls over soft breeze in the canopy.",
+      "effort": {
+        "minutes": 50,
+        "model": "heavy",
+        "why": "Multiple distinct FM birdsong phrases placed across stereo width over leaf rustle."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 2500–5000 ms)",
+        "Loudness -28 to -11 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a032.json"
+      ],
+      "preview": "thumbs/slot-a032.svg",
+      "status": "open",
+      "audio": null
+    },
+    {
+      "id": "a033",
+      "title": "Grand Mechanical Music Box Phrase",
+      "slot_title": "Grand Mechanical Music Box Phrase",
+      "category": "Musical",
+      "tier": "showcase",
+      "points": 8,
+      "slot_path": "sounds/a033.json",
+      "spec": {
+        "tier": "showcase",
+        "category": "Musical",
+        "sample_rates": [
+          44100,
+          48000
+        ],
+        "max_channels": 2,
+        "min_duration_ms": 2500,
+        "max_duration_ms": 5000,
+        "min_peak_dbfs": -15,
+        "max_peak_dbfs": -0.5,
+        "min_lufs": -28,
+        "max_lufs": -11,
+        "max_dc_offset": 0.02,
+        "min_crest_db": 4.5,
+        "min_env_cv": 0.08,
+        "min_active_windows": 4,
+        "max_flatness": 0.35,
+        "max_asset_bytes": 5242880
+      },
+      "summary": "An original eight-bar mechanical music box melody combining glistening steel-tooth plucks with delicate winding mechanism texture.",
+      "effort": {
+        "minutes": 55,
+        "model": "heavy",
+        "why": "Plucked steel-comb arpeggio over tiny wind-up cylinder clicks and resonance."
+      },
+      "needs": [
+        "PCM WAV (44.1 kHz or 48 kHz, 2500–5000 ms)",
+        "Loudness -28 to -11 LUFS, peak <= -0.5 dBFS",
+        "Zero clipping, DC offset <= 0.02",
+        "Provenance manifest at sounds/a033.json"
+      ],
+      "preview": "thumbs/slot-a033.svg",
+      "status": "open",
+      "audio": null
+    }
+  ]
+}

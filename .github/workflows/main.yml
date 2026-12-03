@@ -1,0 +1,64 @@
+# Managed by the shared desk kit.
+name: main
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: main
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check the published catalogue and build its index
+        run: node tools/registry/build-sounds-index.mjs
+
+      - name: Assemble the static site
+        if: ${{ !github.event.repository.private }}
+        run: |
+          set -euo pipefail
+          mkdir _site
+          cp -R index.html src sounds seed-audio LICENSE LICENSE-SOUNDS NOTICE _site/
+          for extra in shots thumbs; do
+            if [ -d "$extra" ]; then cp -R "$extra" _site/; fi
+          done
+
+      - uses: actions/upload-pages-artifact@v3
+        if: ${{ !github.event.repository.private }}
+        with:
+          path: _site
+
+  deploy:
+    if: ${{ !github.event.repository.private }}
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - id: deployment
+        uses: actions/deploy-pages@v4

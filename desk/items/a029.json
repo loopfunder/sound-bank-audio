@@ -1,0 +1,46 @@
+{
+  "item_id": "a029",
+  "title": "Clockwork Pendulum and Escapement",
+  "brief": "Clockwork Pendulum and Escapement (Mechanical, Showcase tier).\n\nA grandfather clock escapement ticking steadily inside a resonant mahogany case with subtle brass gear motion.\n\nUpload a rendered PCM WAV file (44100 or 48000 Hz, 16/24/32-bit integer or 32-bit float, 1–2 channels, 2200–5000 ms) to quarantine via POST /api/desk?action=stage_asset&lease=<lease>, then commit the small JSON manifest at sounds/a029.json.\nYour name on the sound you crafted.",
+  "acceptance": "1. Manifest at sounds/a029.json follows loopfunder-asset-manifest-v1 with role \"primary-audio\", licence CC-BY-4.0, and provenance.attested_original = true.\n2. Quarantined WAV matches manifest sha256 and exact bytes (<= 5 MB).\n3. PCM WAV sample rate 44100 or 48000 Hz, 1–2 channels, duration 2200..5000 ms.\n4. Peak between -15 and -0.5 dBFS (no silence, no clipping), estimated loudness -28..-11 LUFS, DC offset <= 0.02.\n5. Acoustic floor: dynamic envelope (crest >= 4.5 dB, envelope CV >= 0.08, >= 4/16 active windows; rejects steady flat tones and silence padding).",
+  "slot_path": "sounds/a029.json",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "tier": "showcase",
+    "category": "Mechanical",
+    "sample_rates": [
+      44100,
+      48000
+    ],
+    "max_channels": 2,
+    "min_duration_ms": 2200,
+    "max_duration_ms": 5000,
+    "min_peak_dbfs": -15,
+    "max_peak_dbfs": -0.5,
+    "min_lufs": -28,
+    "max_lufs": -11,
+    "max_dc_offset": 0.02,
+    "min_crest_db": 4.5,
+    "min_env_cv": 0.08,
+    "min_active_windows": 4,
+    "max_asset_bytes": 5242880
+  },
+  "detail": {
+    "summary": "A grandfather clock escapement ticking steadily inside a resonant mahogany case with subtle brass gear motion.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 40,
+      "model": "heavy",
+      "why": "Precise tick-tock asymmetry over subtle wooden case resonance and gear whirr."
+    },
+    "preview": "thumbs/slot-a029.svg",
+    "needs": [
+      "PCM WAV (44.1 kHz or 48 kHz, 2200–5000 ms)",
+      "Loudness -28 to -11 LUFS, peak <= -0.5 dBFS",
+      "Zero clipping, DC offset <= 0.02",
+      "Provenance manifest at sounds/a029.json"
+    ]
+  }
+}

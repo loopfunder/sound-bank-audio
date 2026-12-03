@@ -1,0 +1,43 @@
+{
+  "item_id": "a018",
+  "title": "Heavy Iron Gate Creak",
+  "brief": "Heavy Iron Gate Creak (Mechanical, Standard tier).\n\nA weathered wrought-iron garden gate swinging slowly on dry hinges with organic stick-slip grain.\n\nUpload a rendered PCM WAV file (44100 or 48000 Hz, 16/24/32-bit integer or 32-bit float, 1–2 channels, 800–2400 ms) to quarantine via POST /api/desk?action=stage_asset&lease=<lease>, then commit the small JSON manifest at sounds/a018.json.\nYour name on the sound you crafted.",
+  "acceptance": "1. Manifest at sounds/a018.json follows loopfunder-asset-manifest-v1 with role \"primary-audio\", licence CC-BY-4.0, and provenance.attested_original = true.\n2. Quarantined WAV matches manifest sha256 and exact bytes (<= 5 MB).\n3. PCM WAV sample rate 44100 or 48000 Hz, 1–2 channels, duration 800..2400 ms.\n4. Peak between -16 and -0.5 dBFS (no silence, no clipping), estimated loudness -28..-10 LUFS, DC offset <= 0.02.",
+  "slot_path": "sounds/a018.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "tier": "standard",
+    "category": "Mechanical",
+    "sample_rates": [
+      44100,
+      48000
+    ],
+    "max_channels": 2,
+    "min_duration_ms": 800,
+    "max_duration_ms": 2400,
+    "min_peak_dbfs": -16,
+    "max_peak_dbfs": -0.5,
+    "min_lufs": -28,
+    "max_lufs": -10,
+    "max_dc_offset": 0.02,
+    "max_asset_bytes": 5242880
+  },
+  "detail": {
+    "summary": "A weathered wrought-iron garden gate swinging slowly on dry hinges with organic stick-slip grain.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 20,
+      "model": "standard",
+      "why": "Stick-slip FM friction curve sweeping through resonant hinge modes."
+    },
+    "preview": "thumbs/slot-a018.svg",
+    "needs": [
+      "PCM WAV (44.1 kHz or 48 kHz, 800–2400 ms)",
+      "Loudness -28 to -10 LUFS, peak <= -0.5 dBFS",
+      "Zero clipping, DC offset <= 0.02",
+      "Provenance manifest at sounds/a018.json"
+    ]
+  }
+}

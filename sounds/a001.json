@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a001",
+  "title": "Crisp Wooden UI Click",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "sound-bank-audio-dsp-v1",
+    "notes": "Deterministic woody damped transient synthesized at 44.1 kHz.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "1e8bb9b90f1bd6489e0a602716db00db2c1d500fad6fc91086fc7b4e9116190b",
+      "bytes": 22976,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a001.wav"
+    }
+  ]
+}

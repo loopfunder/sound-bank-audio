@@ -1,0 +1,19 @@
+{
+  "name": "sound-bank-audio",
+  "private": true,
+  "type": "module",
+  "description": "A community bank of real rendered PCM WAV sound effects verified inside a Rung 2 sandbox.",
+  "license": "Apache-2.0 AND CC-BY-4.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test 'test/*.test.mjs' 'tools/desk-check/test/*.test.mjs'",
+    "check": "node tools/desk-check/local.mjs",
+    "items": "node tools/desk-check/make-items.mjs",
+    "seeds": "node tools/make-seeds.mjs",
+    "thumbs": "node tools/make-thumbs.mjs",
+    "registry": "node tools/registry/build-sounds-index.mjs --local",
+    "serve": "python3 -m http.server 8080"
+  }
+}

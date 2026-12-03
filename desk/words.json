@@ -1,0 +1,11 @@
+{
+  "slug": "sound-bank-audio",
+  "title": "Sound Bank Audio",
+  "summary": "A shared library of rendered PCM WAV sound effects for games, tools, and interfaces. Every audio clip is stored content-addressed and checked for loudness, clipping, duration, and clarity inside a sandbox.",
+  "item_one": "sound slot",
+  "item_many": "sound slots",
+  "built_one": "sound",
+  "built_many": "sounds",
+  "whole_name": "sound bank",
+  "site_label": "Listen to the bank"
+}
