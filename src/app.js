@@ -1,6 +1,8 @@
 // Sound Bank Audio client: real HTML5 audio player + interactive waveform bar for every piece.
 // All data strings are rendered strictly via textContent (never raw HTML injection).
 
+import { mediaDurationIndex, mediaDurationMs, registryFacts, unmeasuredNote } from './sound-facts.js';
+
 const siteRoot = new URL('../', import.meta.url);
 const narrowLayout = window.matchMedia('(max-width: 960px)');
 
@@ -118,18 +120,15 @@ function renderDetail() {
     const waveform = Array.isArray(peaks) && peaks.length ? createWaveform(audioEl, peaks, s.title) : null;
     nodes.push(el('div', { className: 'player-card' }, [waveform, audioEl]));
 
-    const st = s.audio.stats ?? {};
-    const kvs = [
-      ['Crafted by', s.audio.seed ? `${s.audio.author} (seed)` : s.audio.author],
-      ['Licence', s.audio.licence],
-      ['Duration', st.duration_ms ? `${st.duration_ms} ms` : 'n/a'],
-      ['Sample rate', st.sample_rate ? `${st.sample_rate} Hz · ${st.bits_per_sample}-bit` : 'n/a'],
-      ['Loudness', st.lufs !== undefined ? `${st.lufs} LUFS` : 'n/a'],
-      ['Peak / DC', st.peak_dbfs !== undefined ? `${st.peak_dbfs} dBFS · DC ${st.dc_offset}` : 'n/a'],
-      ['Origin', `${s.audio.provenance?.origin ?? 'synthesized'} (${s.audio.provenance?.generator ?? 'n/a'})`],
-      ['SHA-256', `${s.audio.sha256.slice(0, 16)}...`],
-    ];
-    nodes.push(el('dl', { className: 'kv-grid' }, kvs.map(([k, v]) => el('div', { className: 'kv-item' }, [el('dt', { text: k }), el('dd', { text: v })]))));
+    // Only numbers the registry measured are listed; a missing one is left out, never guessed.
+    const facts = registryFacts(s.audio);
+    const grid = el('dl', { className: 'kv-grid' }, facts.rows.map(factRow));
+    nodes.push(grid);
+    if (facts.missing.length) {
+      const note = el('p', { className: 'kv-note', text: unmeasuredNote(facts.missing, false) });
+      nodes.push(note);
+      if (facts.needsMediaDuration) showMediaDuration(audioEl, grid, note, facts);
+    }
     nodes.push(el('div', { className: 'detail-cta' }, [
       el('a', { className: 'btn btn-ghost', href: audioUrl, download: s.audio.filename, text: `Download ${s.audio.filename}` }),
     ]));
@@ -157,6 +156,31 @@ function renderDetail() {
   }
 
   box.replaceChildren(...nodes);
+}
+
+const factRow = ({ label, value }) => el('div', { className: 'kv-item' }, [el('dt', { text: label }), el('dd', { text: value })]);
+
+// The registry has no duration for this piece, so show the one the browser reads from the audio
+// element's own metadata. Nothing else is derived from the audio, and its bytes are never read.
+function showMediaDuration(audio, grid, note, facts) {
+  const value = el('dd', {});
+  const row = el('div', { className: 'kv-item', 'data-source': 'media' }, [el('dt', { text: 'Duration' }), value]);
+  const next = grid.children[mediaDurationIndex(facts.rows)] ?? null;
+  let shown = null;
+  const update = () => {
+    const ms = mediaDurationMs(audio.duration);
+    if (ms === shown) return;
+    shown = ms;
+    if (ms === null) row.remove();
+    else {
+      value.textContent = `${ms} ms`;
+      if (row.parentNode !== grid) grid.insertBefore(row, next);
+    }
+    note.textContent = unmeasuredNote(facts.missing, ms !== null);
+  };
+  audio.addEventListener('loadedmetadata', update);
+  audio.addEventListener('durationchange', update);
+  update();
 }
 
 function createWaveform(audio, peaks, title) {

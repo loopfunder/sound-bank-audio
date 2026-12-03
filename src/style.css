@@ -98,6 +98,7 @@ html, body {
 .kv-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.65rem; }
 .kv-item dt { font-size: 0.7rem; text-transform: uppercase; color: var(--muted); }
 .kv-item dd { margin: 0.15rem 0 0; font-family: var(--mono); font-size: 0.8rem; color: var(--text); }
+.kv-note { margin: -0.2rem 0 0.75rem; color: var(--muted); font-size: 0.78rem; line-height: 1.45; }
 .code-block { margin: 0; padding: 0.8rem; border-radius: 8px; background: #090d14; border: 1px solid var(--border); font-family: var(--mono); font-size: 0.78rem; overflow-x: auto; white-space: pre-wrap; color: #dbeafe; }
 .needs-list { margin: 0.3rem 0 1rem; padding-left: 1.15rem; color: var(--muted); font-size: 0.86rem; }
 .detail-cta { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
