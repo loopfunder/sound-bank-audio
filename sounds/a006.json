@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a006",
+  "title": "Warm Notification Chime",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "Python 48 kHz additive fifth-interval bell synth",
+    "notes": "Original calm two-note C5-to-G5 chime with soft mallet attack and warm harmonic decay.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "cc28658744838421cd29fe4f247b9ea208bf19d2ece25db37eef48698914273a",
+      "bytes": 59564,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a006-warm-notification-chime.wav"
+    }
+  ]
+}
