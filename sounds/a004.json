@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a004",
+  "title": "Soft Toggle Switch On",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "Node PCM additive dual-transient synth",
+    "notes": "Original two-stage tactile switch click with gentle upward resonance.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "636267779fd2519370b6ff706a6c9f5ebff1b5baa68c0e08ae62f5e33795162f",
+      "bytes": 21212,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a004-soft-toggle-on.wav"
+    }
+  ]
+}
