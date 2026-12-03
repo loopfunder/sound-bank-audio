@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a031",
+  "title": "Breath Through the Karst",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "Procedural turbulence, cavity filters and drip reflections",
+    "notes": "A limestone passage breathes in widening swells. Three drifting pressure bands and four small water contacts with staggered reflections were synthesized without recordings or external samples.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "4ee256388e974347086d7d9597b997b84e6b8f69096b428cec4059022de3b577",
+      "bytes": 1330604,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a031.wav"
+    }
+  ]
+}
