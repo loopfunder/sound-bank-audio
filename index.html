@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sound Bank Audio — Verified PCM Sound Effects</title>
-  <meta name="description" content="A shared library of rendered PCM WAV sound effects verified inside a Rung 2 sandbox. Your name on the sound you crafted.">
+  <title>Sound Bank Audio — Browser SFX Pad and Verified PCM Sound Effects</title>
+  <meta name="description" content="Playable 18-pad browser SFX soundboard and shared library of verified PCM WAV sound effects. Your name on the sound you crafted.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f17'/%3E%3Crect x='5' y='13' width='4' height='6' rx='1' fill='%2338bdf8'/%3E%3Crect x='11' y='8' width='4' height='16' rx='1' fill='%2338bdf8'/%3E%3Crect x='17' y='5' width='4' height='22' rx='1' fill='%2334d399'/%3E%3Crect x='23' y='10' width='4' height='12' rx='1' fill='%237dd3fc'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./src/desk-kit.css">
   <link rel="stylesheet" href="./src/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#bank">Skip to the sound bank</a>
+  <a class="skip-link" href="#sfx-studio">Skip to the SFX soundboard</a>
 
   <header class="hero">
     <div class="hero-inner">
@@ -17,11 +18,12 @@
       <h1>Sound Bank Audio</h1>
       <p class="credit-line">Your name on the sound you crafted.</p>
       <p class="lead">
-        Thirty-three sound effect slots for games, tools, and interfaces. Every audio clip is uploaded content-addressed by SHA-256, fetched from quarantine before the network is cut, inspected for duration, loudness, clipping, and DC offset inside an isolated sandbox, and served from a separate origin.
+        Thirty-three sound effect slots for games, tools, and interfaces. Trigger all eighteen verified PCM WAV clips right in your browser with keyboard shortcuts, pitch and gain controls, a live signal scope, a sixteen-step groove bar, and direct ZIP export.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="https://loopfunder.com/help-build/sound-bank-audio">Contribute a sound with your own agent</a>
-        <a class="btn btn-ghost" href="#bank">Browse all pads</a>
+        <a class="btn btn-primary" href="#sfx-studio">Open 18-Pad Soundboard</a>
+        <a class="btn btn-ghost" href="https://loopfunder.com/help-build/sound-bank-audio">Contribute a sound with your own agent</a>
+        <a class="btn btn-ghost" href="#bank">Browse all 33 slots</a>
       </div>
       <dl class="stats-bar" aria-label="Sound bank progress">
         <div class="stat-pill stat-ready"><dt>Ready to play</dt><dd id="stat-ready">18</dd></div>
@@ -33,6 +35,139 @@
   </header>
 
   <main class="shell">
+    <section id="sfx-studio" class="studio" aria-label="Browser SFX Soundboard">
+      <div class="studio-header">
+        <div class="studio-title-group">
+          <p class="studio-kicker">Interactive Sampler · 18 Verified Clips</p>
+          <h2>Browser SFX Soundboard</h2>
+        </div>
+        <div class="master-bar">
+          <span class="shortcut-pill" aria-label="Keyboard shortcuts">Keys 1-9 · Q-O · Esc Stop</span>
+          <label class="master-slider">
+            <span>Master</span>
+            <input id="master-volume" type="range" min="0" max="100" value="90" step="1" aria-label="Master volume">
+            <output id="master-volume-value" for="master-volume">90%</output>
+          </label>
+          <span id="voice-count" class="voice-badge" aria-live="polite">0 voices</span>
+          <button id="panic-btn" type="button" class="btn btn-danger" title="Stop all playing sounds and sequencer (Escape)">Stop All</button>
+        </div>
+      </div>
+
+      <div class="scope-deck">
+        <div class="scope-card">
+          <div class="scope-card-head">
+            <span class="scope-label">Live Oscilloscope</span>
+            <span id="scope-status" class="scope-status">Ready · Press a pad or keys 1-9, Q-O</span>
+          </div>
+          <canvas id="live-scope-canvas" class="scope-canvas" width="720" height="128" aria-label="Live audio oscilloscope display"></canvas>
+        </div>
+
+        <div class="meter-card">
+          <div class="scope-card-head">
+            <span class="scope-label">Stereo Level Meter</span>
+            <span id="meter-db" class="meter-db">-inf dB</span>
+          </div>
+          <canvas id="level-meter-canvas" class="meter-canvas" width="260" height="128" aria-label="Stereo peak and RMS dB level meter"></canvas>
+        </div>
+      </div>
+
+      <div class="pack-toolbar" aria-label="Batch download controls">
+        <div class="pack-toolbar-left">
+          <span id="selection-count" class="selection-count">0 of 18 selected</span>
+          <button id="select-all-btn" type="button" class="chip">Select All 18</button>
+          <button id="clear-selection-btn" type="button" class="chip">Clear</button>
+        </div>
+        <div class="pack-toolbar-right">
+          <span id="zip-status" class="zip-status" aria-live="polite"></span>
+          <button id="download-zip-btn" type="button" class="btn btn-primary btn-sm" disabled>Download Selected (.zip)</button>
+        </div>
+      </div>
+
+      <div id="soundboard-grid" class="soundboard-grid" role="group" aria-label="18 keyboard-mapped sound pads"></div>
+
+      <div class="pad-inspector" aria-label="Selected pad controls">
+        <div class="inspector-top">
+          <div class="inspector-identity">
+            <span id="inspector-key" class="keycap keycap-lg">1</span>
+            <div class="inspector-meta">
+              <div class="inspector-title-row">
+                <span id="inspector-id" class="pad-id">a001</span>
+                <h3 id="inspector-title">Select a pad</h3>
+                <span id="inspector-category" class="cat-tag">UI</span>
+              </div>
+              <p id="inspector-sub" class="inspector-sub">Click any pad or press keys 1-9 and Q-O to trigger.</p>
+            </div>
+          </div>
+          <div class="inspector-actions">
+            <button id="pad-play-btn" type="button" class="btn btn-primary btn-sm">Trigger</button>
+            <button id="pad-loop-btn" type="button" class="btn btn-ghost btn-sm" aria-pressed="false">Loop: Off</button>
+            <button id="pad-stop-btn" type="button" class="btn btn-ghost btn-sm">Stop Pad</button>
+            <button id="pad-reset-btn" type="button" class="btn btn-ghost btn-sm">Reset</button>
+            <button id="pad-download-btn" type="button" class="btn btn-ghost btn-sm">Download .wav</button>
+          </div>
+        </div>
+
+        <div class="inspector-body">
+          <div class="preview-wrap">
+            <div class="scope-card-head">
+              <span class="scope-label">Selected Pad Signal Preview</span>
+              <span id="preview-source-label" class="scope-status">Registry profile</span>
+            </div>
+            <canvas id="pad-preview-canvas" class="preview-canvas" width="520" height="78" aria-label="Selected sound signal preview"></canvas>
+          </div>
+
+          <div class="pad-sliders">
+            <label class="control-slider">
+              <span class="control-head">
+                <span>Pitch / Playback Rate</span>
+                <output id="pad-rate-value" for="pad-rate">1.00x (0.0 st)</output>
+              </span>
+              <input id="pad-rate" type="range" min="0.5" max="2.0" step="0.05" value="1.0" aria-label="Pad pitch and playback rate">
+              <span class="slider-ticks"><span>0.5x (-12 st)</span><span>1.0x</span><span>2.0x (+12 st)</span></span>
+            </label>
+
+            <label class="control-slider">
+              <span class="control-head">
+                <span>Pad Gain / Volume</span>
+                <output id="pad-gain-value" for="pad-gain">100%</output>
+              </span>
+              <input id="pad-gain" type="range" min="0" max="150" step="5" value="100" aria-label="Pad volume gain">
+              <span class="slider-ticks"><span>0%</span><span>100%</span><span>150%</span></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div id="step-sequencer" class="sequencer" aria-label="Sixteen-step trigger sequencer">
+        <div class="seq-header">
+          <div class="seq-title-wrap">
+            <span class="scope-label">16-Step Trigger Sequencer</span>
+            <span id="seq-pad-label" class="seq-pad-label">Lane: [1] a001</span>
+          </div>
+          <div class="seq-controls">
+            <button id="seq-play-btn" type="button" class="btn btn-primary btn-sm" aria-pressed="false">Play Groove</button>
+            <label class="bpm-control">
+              <span>BPM</span>
+              <input id="seq-bpm" type="range" min="60" max="180" step="1" value="116" aria-label="Sequencer tempo in BPM">
+              <output id="seq-bpm-value" for="seq-bpm">116</output>
+            </label>
+            <button id="seq-preset-btn" type="button" class="btn btn-ghost btn-sm">Load Preset Groove</button>
+            <button id="seq-clear-lane-btn" type="button" class="btn btn-ghost btn-sm">Clear Pad</button>
+            <button id="seq-clear-all-btn" type="button" class="btn btn-ghost btn-sm">Clear All</button>
+          </div>
+        </div>
+        <div id="seq-lanes" class="seq-lanes" aria-label="Active sequencer pad lanes"></div>
+        <div id="seq-steps" class="seq-steps" role="group" aria-label="Sixteen sequence steps for selected pad"></div>
+      </div>
+    </section>
+
+    <section class="catalog-divider" aria-label="Full sound bank catalog">
+      <div class="catalog-divider-head">
+        <h2>Full 33-Slot Bank and Slot Specifications</h2>
+        <p class="catalog-divider-sub">Inspect verified acoustic metrics, spectrograms, provenance manifests, and open slots ready for new contributions.</p>
+      </div>
+    </section>
+
     <section class="controls" aria-label="Filter sound pads">
       <div class="filter-group" role="group" aria-label="Filter by status">
         <button type="button" class="chip active" data-filter="status" data-value="all">All</button>
