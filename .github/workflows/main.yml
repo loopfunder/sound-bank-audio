@@ -36,10 +36,17 @@ jobs:
         run: |
           set -euo pipefail
           mkdir _site
-          cp -R index.html src sounds seed-audio LICENSE LICENSE-SOUNDS NOTICE _site/
+          cp -R index.html src sounds seed-audio LICENSE LICENSE-SOUNDS NOTICE use.txt _site/
           for extra in shots thumbs; do
             if [ -d "$extra" ]; then cp -R "$extra" _site/; fi
           done
+
+      - name: Build the audio remix catalogue
+        if: ${{ !github.event.repository.private }}
+        run: |
+          set -euo pipefail
+          node tools/remix/fetch-desk-credits.mjs --out _site/credits.json || cp desk/credits.json _site/credits.json
+          node tools/remix/build-audio-catalog.mjs --site _site --credits _site/credits.json --out _site/catalog.json
 
       - uses: actions/upload-pages-artifact@v3
         if: ${{ !github.event.repository.private }}

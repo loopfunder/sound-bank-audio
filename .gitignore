@@ -7,3 +7,6 @@ node_modules/
 .kit-test-*/
 .sandbox-test-*/
 .assets-test-*/
+/_site/
+/dist/
+/catalog.json

@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a014",
+  "title": "Crisp Paper Flip",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "sound-bank-audio-dsp-v1",
+    "notes": "Swept high-pass card-stock turn noise burst with trailing flutter.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "535e487a3ba86ef3d122cdcb63b5f77a8834a31054f4d0068618214a8eaa4249",
+      "bytes": 37088,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a014.wav"
+    }
+  ]
+}

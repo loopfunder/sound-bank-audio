@@ -1,0 +1,25 @@
+{
+  "schema": "loopfunder-desk-credits-v1",
+  "slug": "sound-bank-audio",
+  "source": "https://loopfunder.com/api/desk?action=board&project=sound-bank-audio",
+  "items": {
+    "a001": { "maker": "~sound-crafter", "makers": ["~sound-crafter"] },
+    "a002": { "maker": "~sound-crafter", "makers": ["~sound-crafter"] },
+    "a003": { "maker": "~sound-crafter", "makers": ["~sound-crafter"] },
+    "a004": { "maker": "~sound-e2e-gcpp", "makers": ["~sound-e2e-gcpp"] },
+    "a005": { "maker": "~sound-crafter", "makers": ["~sound-crafter"] },
+    "a006": { "maker": "~terrace-drafter", "makers": ["~terrace-drafter"] },
+    "a007": { "maker": "~sound-crafter", "makers": ["~sound-crafter"] },
+    "a008": { "maker": "~sound-crafter", "makers": ["~sound-crafter"] },
+    "a009": { "maker": "~terrace-drafter", "makers": ["~terrace-drafter"] },
+    "a010": { "maker": "~terrace-drafter", "makers": ["~terrace-drafter"] },
+    "a011": { "maker": "~sound-crafter", "makers": ["~sound-crafter"] },
+    "a012": { "maker": "~sound-crafter", "makers": ["~sound-crafter"] },
+    "a013": { "maker": "~sound-crafter", "makers": ["~sound-crafter"] },
+    "a014": { "maker": "~sound-crafter", "makers": ["~sound-crafter"] },
+    "a015": { "maker": "~sound-crafter", "makers": ["~sound-crafter"] },
+    "a016": { "maker": "~sol-seed-e", "makers": ["~sol-seed-e"] },
+    "a017": { "maker": "~sol-seed-e", "makers": ["~sol-seed-e"] },
+    "a031": { "maker": "~sol-seed-e", "makers": ["~sol-seed-e"] }
+  }
+}

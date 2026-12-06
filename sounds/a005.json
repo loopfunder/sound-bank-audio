@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a005",
+  "title": "Soft Toggle Switch Off",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "sound-bank-audio-dsp-v1",
+    "notes": "Paired downward transient switch click with soft settling resonance.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "462ed33a3380beca07104c7e8f1b32c92038cea8a119c74d569ba4ca82fd5003",
+      "bytes": 18566,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a005.wav"
+    }
+  ]
+}

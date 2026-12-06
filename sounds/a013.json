@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a013",
+  "title": "Wooden Marimba Note",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "sound-bank-audio-dsp-v1",
+    "notes": "Rosewood marimba fundamental and 4x overtone with soft mallet strike.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "3a27fc1988fe140e11141ae4f659fea55a080aa23e3e08278b9f03c6ec62588d",
+      "bytes": 58256,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a013.wav"
+    }
+  ]
+}

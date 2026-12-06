@@ -29,12 +29,20 @@ export function registryFacts(audio) {
     rows.push({ label: 'Sample rate', value: isPositive(st.bits_per_sample) ? `${st.sample_rate} Hz · ${st.bits_per_sample}-bit` : `${st.sample_rate} Hz` });
   } else missing.push('sample rate');
 
+  if (isPositive(st.channels)) {
+    rows.push({ label: 'Channels', value: st.channels === 1 ? '1 (mono)' : st.channels === 2 ? '2 (stereo)' : String(st.channels) });
+  }
+
   if (isNumber(st.lufs)) rows.push({ label: 'Loudness', value: `${st.lufs} LUFS` });
   else missing.push('loudness');
 
   if (isNumber(st.peak_dbfs)) {
     rows.push({ label: 'Peak / DC', value: isNumber(st.dc_offset) ? `${st.peak_dbfs} dBFS · DC ${st.dc_offset}` : `${st.peak_dbfs} dBFS` });
   } else missing.push('peak');
+
+  if (isNumber(st.rms_db)) {
+    rows.push({ label: 'RMS', value: `${st.rms_db} dBFS` });
+  }
 
   const origin = isText(audio.provenance?.origin) ? audio.provenance.origin : 'synthesized';
   const generator = audio.provenance?.generator;

@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a015",
+  "title": "Success Triad Bloom",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "sound-bank-audio-dsp-v1",
+    "notes": "Arpeggiated C-major triad bloom with warm harmonic shimmer.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "7ec86721630e23ec6bc3e233ac7497883d9720f4e3b24d9925acfc751e425a49",
+      "bytes": 68840,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a015.wav"
+    }
+  ]
+}

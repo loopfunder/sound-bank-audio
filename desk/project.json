@@ -51,6 +51,7 @@
     "package.json",
     "Dockerfile.sandbox",
     "README.md",
+    "use.txt",
     "CONTRIBUTING.md",
     "SECURITY.md",
     "LICENSE",

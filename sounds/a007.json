@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a007",
+  "title": "Muted Error Thud",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "sound-bank-audio-dsp-v1",
+    "notes": "Low-frequency damped double thud synthesized cleanly without harsh clipping.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "93c32402e18b8304e03592aa9bc524166caf9c7c76b5ca3ba241432c64c65201",
+      "bytes": 22976,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a007.wav"
+    }
+  ]
+}

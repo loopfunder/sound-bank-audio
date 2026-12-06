@@ -24,6 +24,38 @@ export function addedBy(file, cwd = ROOT) {
   return addedCredit(`sounds/${file}`, cwd);
 }
 
+function loadStatsCache(root) {
+  const path = join(root, 'desk/audio-stats.json');
+  if (!existsSync(path)) return new Map();
+  const doc = JSON.parse(readFileSync(path, 'utf8'));
+  const map = new Map();
+  for (const [k, v] of Object.entries(doc?.by_sha256 ?? {})) {
+    if (v && typeof v === 'object') map.set(k, v);
+  }
+  return map;
+}
+
+function loadDeskCreditAuthors(root) {
+  const path = join(root, 'desk/credits.json');
+  if (!existsSync(path)) return new Map();
+  const doc = JSON.parse(readFileSync(path, 'utf8'));
+  const map = new Map();
+  const items = doc?.items;
+  if (items && typeof items === 'object' && !Array.isArray(items)) {
+    for (const [id, row] of Object.entries(items)) {
+      const maker = row?.maker ?? row?.handle;
+      if (typeof maker === 'string' && maker) map.set(id, maker);
+    }
+  }
+  return map;
+}
+
+function formatCachedStats(entry, primary) {
+  if (!entry || entry.sha256 !== primary.sha256 || entry.bytes !== primary.bytes) return null;
+  const { spectrogram_b64: _spec, sample_rate_hz: _sr, duration_s: _ds, peak_db: _pdb, id: _id, ...rest } = entry;
+  return rest;
+}
+
 export function buildIndexData(root = ROOT, { local = false } = {}) {
   const project = loadProject(join(root, 'desk/project.json'));
   const kit = readBaseJson(join(root, 'desk/kit.json'));
@@ -31,6 +63,8 @@ export function buildIndexData(root = ROOT, { local = false } = {}) {
   const itemsDir = join(root, 'desk/items');
   const soundsDir = join(root, 'sounds');
   const publicOrigin = project.assets.public_origin.replace(/\/+$/, '');
+  const statsCache = loadStatsCache(root);
+  const creditAuthors = loadDeskCreditAuthors(root);
   const itemFiles = readdirSync(itemsDir).filter((f) => /^a\d{3}\.json$/.test(f)).sort();
 
   const sounds = [];
@@ -53,10 +87,15 @@ export function buildIndexData(root = ROOT, { local = false } = {}) {
       if (wavBuf) {
         const check = verifySoundManifest({ itemId: id, manifestText, spec: item.spec, audioBuffer: wavBuf });
         if (!check.accepted) throw new Error(`${id}: ${check.reason}`);
-        stats = check.stats;
+        stats = {
+          ...check.stats,
+          rms_db: Number((check.stats.lufs + 0.691).toFixed(2)),
+        };
+      } else {
+        stats = formatCachedStats(statsCache.get(primary.sha256), primary);
       }
-      let author = seedSet.has(id) ? SEED_AUTHOR : 'contributor';
-      if (!local && !seedSet.has(id)) {
+      let author = creditAuthors.get(id) ?? (seedSet.has(id) ? SEED_AUTHOR : 'contributor');
+      if (!creditAuthors.has(id) && !local && !seedSet.has(id)) {
         const rec = addedCredit(`sounds/${id}.json`, root);
         const resolved = credit(rec, project.desk_bot_id);
         if (resolved) author = resolved;
@@ -91,7 +130,8 @@ export function buildIndexData(root = ROOT, { local = false } = {}) {
       summary: item.detail?.summary ?? '',
       effort: item.detail?.effort ?? null,
       needs: item.detail?.needs ?? [],
-      preview: audio ? `thumbs/${id}.svg` : `thumbs/slot-${id}.svg`,
+      preview: audio ? `thumbs/${id}.png` : `thumbs/slot-${id}.svg`,
+      ...(audio ? { spectrogram: `thumbs/${id}-spectrogram.png` } : {}),
       status: audio ? 'ready' : 'open',
       audio,
     });
