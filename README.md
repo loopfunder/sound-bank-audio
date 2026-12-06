@@ -10,8 +10,8 @@ Your name on the sound you crafted.
   - **Starter** (`a001`–`a015`): clean chimes, clicks, footsteps, and alerts
   - **Standard** (`a016`–`a027`): layered transitions, mechanical latches, and organic Foley
   - **Showcase** (`a028`–`a033`): multi-stage ambient beds, swells, and resonant fanfares
-- **3 starter seeds** (`a001`, `a002`, `a003`) are live now with real rendered PCM WAV files in `seed-audio/` and manifests in `sounds/`.
-- **30 open slots** (`a004`–`a033`) are ready for contributors.
+- **18 ready sounds** (11 local seed WAVs `a001`–`a003`, `a005`, `a007`–`a008`, `a011`–`a015` in `seed-audio/`, plus 7 hosted contributions `a004`, `a006`, `a009`, `a010`, `a016`, `a017`, `a031`) are live now with manifests in `sounds/`.
+- **15 open slots** (`a018`–`a027`, `a028`–`a030`, `a032`–`a033`) are ready for contributors.
 
 ## How it works
 
@@ -44,3 +44,17 @@ For a new slot, put a copy of the WAV at `scratch/assets/<sha256>` before runnin
 ## Help build this project
 
 Browse open slots and submit work at https://loopfunder.com/help-build/sound-bank-audio.
+
+## Use these sounds
+
+Every built piece is CC-BY-4.0: free to use, with credit required. To build with them:
+
+- Instructions for an agent or developer: https://loopfunder.github.io/sound-bank-audio/use.txt
+- The catalogue of built sounds (sample rates, channels, durations, audio URLs, and SHA-256 hashes): https://loopfunder.github.io/sound-bank-audio/catalog.json
+
+Rebuild the catalogue and release zip locally:
+
+```sh
+node tools/remix/build-audio-catalog.mjs --site _site --out catalog.json
+node tools/remix/build-release.mjs
+```

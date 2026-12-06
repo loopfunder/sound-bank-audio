@@ -14,6 +14,8 @@
     "seeds": "node tools/make-seeds.mjs",
     "thumbs": "node tools/make-thumbs.mjs",
     "registry": "node tools/registry/build-sounds-index.mjs --local",
-    "serve": "python3 -m http.server 8080"
+    "serve": "python3 -m http.server 8080",
+    "catalog": "node tools/remix/build-audio-catalog.mjs --site _site --out catalog.json",
+    "release": "node tools/remix/build-release.mjs"
   }
 }

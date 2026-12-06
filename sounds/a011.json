@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a011",
+  "title": "Camera Shutter Click",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "sound-bank-audio-dsp-v1",
+    "notes": "Double-curtain analog mechanical shutter snap synthesized at 44.1 kHz.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "7f259760a0fda9f01c2075b4ac279d67f2b76f289cb75320ee833aae88e77beb",
+      "bytes": 22094,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a011.wav"
+    }
+  ]
+}

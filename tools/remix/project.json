@@ -1,0 +1,38 @@
+{
+  "schema": "loopfunder-remix-project-v1",
+  "kind": "audio-bank",
+  "slug": "sound-bank-audio",
+  "title": "Sound Bank Audio",
+  "site_base": "https://loopfunder.github.io/sound-bank-audio/",
+  "repo_url": "https://github.com/loopfunder/sound-bank-audio",
+  "catalog": "sounds",
+  "id_pattern": "^(?:a(?:00[1-9]|0[12][0-9]|03[0-3]))$",
+  "id_first": "a001",
+  "id_last": "a033",
+  "words": {
+    "item_one": "sound slot",
+    "built_one": "sound",
+    "built_many": "sounds",
+    "whole_name": "sound bank"
+  },
+  "licence": {
+    "assets": "CC-BY-4.0",
+    "allowed": [
+      "CC-BY-4.0"
+    ],
+    "code": "Apache-2.0",
+    "credit": "required",
+    "summary": "Every piece is CC-BY-4.0: use, change and sell it, but credit is required. Keep each piece's credit line with your work and say if you changed it.",
+    "credit_line": "sounds from Sound Bank Audio (Loopfunder) by their credited makers, CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).",
+    "credits_intro": [
+      "Every piece below is CC-BY-4.0. Credit is REQUIRED: keep each piece's line below with",
+      "your work, link the licence, and say if you changed it. A line for the whole set:"
+    ],
+    "files": [
+      "LICENSE",
+      "LICENSE-SOUNDS",
+      "NOTICE"
+    ]
+  },
+  "probe_file": "manifest.json"
+}

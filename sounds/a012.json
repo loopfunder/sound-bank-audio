@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a012",
+  "title": "Plucked Harp String",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "sound-bank-audio-dsp-v1",
+    "notes": "Karplus-Strong plucked waveguide string in the middle register.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "61cb96f1dfa68b77e7d4db9725aba30b5bcf56bba7ad9c3df1b85cf60a338657",
+      "bytes": 72368,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a012.wav"
+    }
+  ]
+}

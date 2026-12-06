@@ -118,7 +118,16 @@ function renderDetail() {
     });
     const peaks = s.audio.stats?.waveform;
     const waveform = Array.isArray(peaks) && peaks.length ? createWaveform(audioEl, peaks, s.title) : null;
-    nodes.push(el('div', { className: 'player-card' }, [waveform, audioEl]));
+    const specRel = s.spectrogram ?? `thumbs/${s.id}-spectrogram.png`;
+    const spectrogramImg = el('img', {
+      className: 'detail-spectrogram',
+      src: new URL(specRel, siteRoot),
+      alt: `Spectrogram preview for ${s.title}`,
+      width: '256',
+      height: '128',
+      loading: 'lazy',
+    });
+    nodes.push(el('div', { className: 'player-card' }, [waveform, spectrogramImg, audioEl]));
 
     // Only numbers the registry measured are listed; a missing one is left out, never guessed.
     const facts = registryFacts(s.audio);

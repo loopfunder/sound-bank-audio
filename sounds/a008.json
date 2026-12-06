@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a008",
+  "title": "Single Gravel Footstep",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "sound-bank-audio-dsp-v1",
+    "notes": "Heel-toe band-passed granular noise burst layered with pebble transients.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "c4dd242fa54524e6f69fda8d8309cd5ad41c66f3067e1a8846dbfd2711afc82f",
+      "bytes": 31796,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a008.wav"
+    }
+  ]
+}
