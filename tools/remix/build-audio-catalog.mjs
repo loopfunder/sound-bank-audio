@@ -434,10 +434,14 @@ export function buildAudioCatalog({
 
     const licence = doc.licence ?? meta.licence ?? item?.licence ?? LICENCE.allowed[0];
     const deskCredit = creditsMap.get(id) ?? null;
+    const indexAuthor = typeof item?.audio?.author === 'string' && item.audio.author !== 'contributor'
+      ? item.audio.author
+      : null;
     const maker = deskCredit?.maker
       ?? item?.builder
       ?? item?.handle
       ?? item?.maker
+      ?? indexAuthor
       ?? resolveMakerFromMeta(meta)
       ?? resolveMakerFromMeta(doc)
       ?? null;

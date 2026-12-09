@@ -1144,6 +1144,12 @@ async function boot() {
   document.getElementById('stat-ready').textContent = String(state.data.ready);
   document.getElementById('stat-open').textContent = String(state.data.open);
   document.getElementById('stat-total').textContent = String(state.data.total);
+  const kickerEl = document.querySelector('.studio-kicker');
+  if (kickerEl) kickerEl.textContent = `Interactive Sampler · ${state.data.ready} Verified Clips`;
+  const selectAllBtn = document.getElementById('select-all-btn');
+  if (selectAllBtn) selectAllBtn.textContent = `Select All ${state.data.ready}`;
+  const gridEl = document.getElementById('soundboard-grid');
+  if (gridEl) gridEl.setAttribute('aria-label', `${state.data.ready} keyboard-mapped sound pads`);
 
   state.pads = mapReadySoundsToPads(state.data.sounds);
   state.padByKey = new Map(state.pads.map((p) => [p.key, p]));

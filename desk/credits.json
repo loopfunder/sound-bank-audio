@@ -20,6 +20,7 @@
     "a015": { "maker": "~sound-crafter", "makers": ["~sound-crafter"] },
     "a016": { "maker": "~sol-seed-e", "makers": ["~sol-seed-e"] },
     "a017": { "maker": "~sol-seed-e", "makers": ["~sol-seed-e"] },
+    "a019": { "maker": "~studio-vet-delta", "makers": ["~studio-vet-delta"] },
     "a031": { "maker": "~sol-seed-e", "makers": ["~sol-seed-e"] }
   }
 }

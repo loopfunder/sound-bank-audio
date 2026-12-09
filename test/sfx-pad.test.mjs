@@ -84,15 +84,16 @@ test('buildStoreZip and sanitizeZipPath reject unsafe or duplicate entry paths',
   ]), /Duplicate/);
 });
 
-test('keyboard pad layout maps all 18 ready sounds to 1-9 and Q-O', () => {
+test('keyboard pad layout maps all ready sounds across QWERTY rows without truncation', () => {
   assert.deepEqual(ROW_1_KEYS, ['1', '2', '3', '4', '5', '6', '7', '8', '9']);
   assert.deepEqual(ROW_2_KEYS, ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O']);
-  assert.equal(PAD_KEYS.length, 18);
-  assert.equal(new Set(PAD_KEYS).size, 18);
+  assert.equal(PAD_KEYS.length, 33);
+  assert.equal(new Set(PAD_KEYS).size, 33);
 
   assert.equal(normalizePadKey('1'), '1');
   assert.equal(normalizePadKey('q'), 'Q');
   assert.equal(normalizePadKey('O'), 'O');
+  assert.equal(normalizePadKey('a'), 'A');
   assert.equal(normalizePadKey('', 'Digit9'), '9');
   assert.equal(normalizePadKey('!', 'Digit1'), '1');
   assert.equal(normalizePadKey('œ', 'KeyQ'), 'Q');
@@ -101,19 +102,21 @@ test('keyboard pad layout maps all 18 ready sounds to 1-9 and Q-O', () => {
   assert.equal(normalizePadKey('Escape'), null);
 
   const index = JSON.parse(readFileSync(join(ROOT, 'sounds/index.json'), 'utf8'));
+  const readySounds = index.sounds.filter((s) => s.status === 'ready' && s.audio);
   const pads = mapReadySoundsToPads(index.sounds);
-  assert.equal(pads.length, 18);
-  assert.deepEqual(pads.map((p) => p.key), PAD_KEYS);
+  assert.equal(pads.length, readySounds.length);
+  assert.ok(pads.length >= 19);
+  assert.deepEqual(pads.map((p) => p.key), PAD_KEYS.slice(0, pads.length));
   assert.equal(pads[0].row, 0);
   assert.equal(pads[0].col, 0);
   assert.equal(pads[9].row, 1);
   assert.equal(pads[9].col, 0);
-  assert.equal(pads[17].key, 'O');
-  assert.equal(pads[17].sound.id, 'a031');
+  assert.ok(pads.some((p) => p.sound.id === 'a019'), 'a019 must be playable on the SFX pad');
+  assert.ok(pads.some((p) => p.sound.id === 'a031'), 'a031 must be playable on the SFX pad');
   assert.ok(pads.every((p) => p.sound.status === 'ready' && p.sound.audio));
 });
 
-test('per-pad parameter clamping and sequencer presets work across all 18 ready pads', () => {
+test('per-pad parameter clamping and sequencer presets work across all ready pads', () => {
   assert.equal(clampRate(0.1), 0.5);
   assert.equal(clampRate(3.5), 2.0);
   assert.equal(clampRate('bad'), 1.0);
@@ -135,7 +138,7 @@ test('per-pad parameter clamping and sequencer presets work across all 18 ready 
 
   for (const preset of SEQUENCER_PRESETS) {
     const patterns = buildPresetPatterns(preset, padIds, STEP_COUNT);
-    assert.equal(patterns.size, 18);
+    assert.equal(patterns.size, padIds.length);
     let totalArmed = 0;
     for (const row of patterns.values()) {
       assert.equal(row.length, STEP_COUNT);

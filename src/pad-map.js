@@ -3,7 +3,9 @@
 
 export const ROW_1_KEYS = Object.freeze(['1', '2', '3', '4', '5', '6', '7', '8', '9']);
 export const ROW_2_KEYS = Object.freeze(['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O']);
-export const PAD_KEYS = Object.freeze([...ROW_1_KEYS, ...ROW_2_KEYS]);
+export const ROW_3_KEYS = Object.freeze(['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L']);
+export const ROW_4_KEYS = Object.freeze(['Z', 'X', 'C', 'V', 'B', 'N']);
+export const PAD_KEYS = Object.freeze([...ROW_1_KEYS, ...ROW_2_KEYS, ...ROW_3_KEYS, ...ROW_4_KEYS]);
 
 const PAD_KEY_SET = new Set(PAD_KEYS);
 const CODE_TO_KEY = Object.freeze({
@@ -11,6 +13,9 @@ const CODE_TO_KEY = Object.freeze({
   Digit6: '6', Digit7: '7', Digit8: '8', Digit9: '9',
   KeyQ: 'Q', KeyW: 'W', KeyE: 'E', KeyR: 'R', KeyT: 'T',
   KeyY: 'Y', KeyU: 'U', KeyI: 'I', KeyO: 'O',
+  KeyA: 'A', KeyS: 'S', KeyD: 'D', KeyF: 'F', KeyG: 'G',
+  KeyH: 'H', KeyJ: 'J', KeyK: 'K', KeyL: 'L',
+  KeyZ: 'Z', KeyX: 'X', KeyC: 'C', KeyV: 'V', KeyB: 'B', KeyN: 'N',
 });
 
 export const MIN_RATE = 0.5;
@@ -40,11 +45,11 @@ export function normalizePadKey(key, code = '') {
 export function mapReadySoundsToPads(sounds) {
   if (!Array.isArray(sounds)) return [];
   const ready = sounds.filter((s) => s && s.status === 'ready' && s.audio);
-  return ready.slice(0, PAD_KEYS.length).map((sound, index) => ({
+  return ready.map((sound, index) => ({
     index,
-    row: index < ROW_1_KEYS.length ? 0 : 1,
+    row: Math.floor(index / ROW_1_KEYS.length),
     col: index % ROW_1_KEYS.length,
-    key: PAD_KEYS[index],
+    key: PAD_KEYS[index] ?? `P${index + 1}`,
     sound,
   }));
 }

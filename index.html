@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sound Bank Audio — Browser SFX Pad and Verified PCM Sound Effects</title>
-  <meta name="description" content="Playable 18-pad browser SFX soundboard and shared library of verified PCM WAV sound effects. Your name on the sound you crafted.">
+  <meta name="description" content="Playable browser SFX soundboard and shared library of verified PCM WAV sound effects. Your name on the sound you crafted.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f17'/%3E%3Crect x='5' y='13' width='4' height='6' rx='1' fill='%2338bdf8'/%3E%3Crect x='11' y='8' width='4' height='16' rx='1' fill='%2338bdf8'/%3E%3Crect x='17' y='5' width='4' height='22' rx='1' fill='%2334d399'/%3E%3Crect x='23' y='10' width='4' height='12' rx='1' fill='%237dd3fc'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./src/desk-kit.css">
   <link rel="stylesheet" href="./src/style.css">
@@ -18,16 +18,16 @@
       <h1>Sound Bank Audio</h1>
       <p class="credit-line">Your name on the sound you crafted.</p>
       <p class="lead">
-        Thirty-three sound effect slots for games, tools, and interfaces. Trigger all eighteen verified PCM WAV clips right in your browser with keyboard shortcuts, pitch and gain controls, a live signal scope, a sixteen-step groove bar, and direct ZIP export.
+        Thirty-three sound effect slots for games, tools, and interfaces. Trigger every verified PCM WAV clip right in your browser with keyboard shortcuts, pitch and gain controls, a live signal scope, a sixteen-step groove bar, and direct ZIP export.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#sfx-studio">Open 18-Pad Soundboard</a>
+        <a class="btn btn-primary" href="#sfx-studio">Open SFX Soundboard</a>
         <a class="btn btn-ghost" href="https://loopfunder.com/help-build/sound-bank-audio">Contribute a sound with your own agent</a>
         <a class="btn btn-ghost" href="#bank">Browse all 33 slots</a>
       </div>
       <dl class="stats-bar" aria-label="Sound bank progress">
-        <div class="stat-pill stat-ready"><dt>Ready to play</dt><dd id="stat-ready">18</dd></div>
-        <div class="stat-pill"><dt>Open slots</dt><dd id="stat-open">15</dd></div>
+        <div class="stat-pill stat-ready"><dt>Ready to play</dt><dd id="stat-ready">19</dd></div>
+        <div class="stat-pill"><dt>Open slots</dt><dd id="stat-open">14</dd></div>
         <div class="stat-pill"><dt>Total pads</dt><dd id="stat-total">33</dd></div>
         <div class="stat-pill"><dt>Format</dt><dd>PCM WAV · 44.1/48 kHz</dd></div>
       </dl>
@@ -38,11 +38,11 @@
     <section id="sfx-studio" class="studio" aria-label="Browser SFX Soundboard">
       <div class="studio-header">
         <div class="studio-title-group">
-          <p class="studio-kicker">Interactive Sampler · 18 Verified Clips</p>
+          <p class="studio-kicker">Interactive Sampler · 19 Verified Clips</p>
           <h2>Browser SFX Soundboard</h2>
         </div>
         <div class="master-bar">
-          <span class="shortcut-pill" aria-label="Keyboard shortcuts">Keys 1-9 · Q-O · Esc Stop</span>
+          <span class="shortcut-pill" aria-label="Keyboard shortcuts">Keys 1-9 · Q-O · A-L · Esc Stop</span>
           <label class="master-slider">
             <span>Master</span>
             <input id="master-volume" type="range" min="0" max="100" value="90" step="1" aria-label="Master volume">
@@ -57,7 +57,7 @@
         <div class="scope-card">
           <div class="scope-card-head">
             <span class="scope-label">Live Oscilloscope</span>
-            <span id="scope-status" class="scope-status">Ready · Press a pad or keys 1-9, Q-O</span>
+            <span id="scope-status" class="scope-status">Ready · Press a pad or keys 1-9, Q-O, A-L</span>
           </div>
           <canvas id="live-scope-canvas" class="scope-canvas" width="720" height="128" aria-label="Live audio oscilloscope display"></canvas>
         </div>
@@ -73,8 +73,8 @@
 
       <div class="pack-toolbar" aria-label="Batch download controls">
         <div class="pack-toolbar-left">
-          <span id="selection-count" class="selection-count">0 of 18 selected</span>
-          <button id="select-all-btn" type="button" class="chip">Select All 18</button>
+          <span id="selection-count" class="selection-count">0 of 19 selected</span>
+          <button id="select-all-btn" type="button" class="chip">Select All 19</button>
           <button id="clear-selection-btn" type="button" class="chip">Clear</button>
         </div>
         <div class="pack-toolbar-right">
@@ -83,7 +83,7 @@
         </div>
       </div>
 
-      <div id="soundboard-grid" class="soundboard-grid" role="group" aria-label="18 keyboard-mapped sound pads"></div>
+      <div id="soundboard-grid" class="soundboard-grid" role="group" aria-label="Keyboard-mapped sound pads"></div>
 
       <div class="pad-inspector" aria-label="Selected pad controls">
         <div class="inspector-top">
