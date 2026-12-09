@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a019",
+  "title": "Safety Match Strike and Warm Flare",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "Procedural stick-slip friction grains, ignition burst and turbulent flame noise",
+    "notes": "A wooden safety match touches the striker strip, drags across it with accelerating stick-slip grit, pops into ignition and blooms into a breathy warm flame with sparse splint crackles before settling. Synthesized deterministically at 48 kHz, 24-bit stereo, without recordings or external samples.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "fe2b4876fbb9ca3a2a2b0d13eee4b7f59d78240be257f26aaba2be9ab6b679d1",
+      "bytes": 475244,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a019.wav"
+    }
+  ]
+}
