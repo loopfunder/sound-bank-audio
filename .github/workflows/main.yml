@@ -28,8 +28,14 @@ jobs:
         with:
           node-version: 22
 
+      - name: Fetch Desk credits ledger
+        run: |
+          set -euo pipefail
+          mkdir -p scratch
+          node tools/remix/fetch-desk-credits.mjs --out scratch/credits.json || cp desk/credits.json scratch/credits.json
+
       - name: Check the published catalogue and build its index
-        run: node tools/registry/build-sounds-index.mjs
+        run: node tools/registry/build-sounds-index.mjs --credits scratch/credits.json
 
       - name: Assemble the static site
         if: ${{ !github.event.repository.private }}
@@ -45,7 +51,7 @@ jobs:
         if: ${{ !github.event.repository.private }}
         run: |
           set -euo pipefail
-          node tools/remix/fetch-desk-credits.mjs --out _site/credits.json || cp desk/credits.json _site/credits.json
+          cp scratch/credits.json _site/credits.json
           node tools/remix/build-audio-catalog.mjs --site _site --credits _site/credits.json --out _site/catalog.json
 
       - uses: actions/upload-pages-artifact@v3

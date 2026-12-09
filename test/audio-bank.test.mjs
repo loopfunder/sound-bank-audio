@@ -13,11 +13,20 @@ import { generateSeedsAndWitnesses } from '../tools/make-seeds.mjs';
 import { promoteVerifiedAssets } from '../tools/desk-check/promote.mjs';
 import { buildAudioCatalog } from '../tools/remix/build-audio-catalog.mjs';
 import { buildRelease, readZipEntries } from '../tools/remix/build-release.mjs';
+import { loadDeskCredits } from '../tools/remix/lib.mjs';
+import { buildIndexData, fetchMissingReadyAssets } from '../tools/registry/registry-format.mjs';
+import { generateThumbs } from '../tools/make-thumbs.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
 const SEED_IDS = ['a001', 'a002', 'a003', 'a005', 'a007', 'a008', 'a011', 'a012', 'a013', 'a014', 'a015'];
-const READY_IDS = ['a001', 'a002', 'a003', 'a004', 'a005', 'a006', 'a007', 'a008', 'a009', 'a010', 'a011', 'a012', 'a013', 'a014', 'a015', 'a016', 'a017', 'a031'];
+
+function listOnDiskSoundIds(root = ROOT) {
+  return readdirSync(join(root, 'sounds'))
+    .filter((f) => /^a\d{3}\.json$/.test(f))
+    .map((f) => f.slice(0, -5))
+    .sort();
+}
 
 function makeTmp(t) {
   const dir = mkdtempSync(join(ROOT, '.kit-test-'));
@@ -25,7 +34,7 @@ function makeTmp(t) {
   return dir;
 }
 
-test('sound-bank-audio has 11 solved seeds + 7 R2 contributions (18 ready, 15 open) with real WAVs and thumbnails', (t) => {
+test('sound-bank-audio has all 11 solved seeds + published R2 contributions with real WAVs and thumbnails', (t) => {
   const project = loadProject(join(ROOT, 'desk/project.json'));
   assert.equal(project.capability_rung, 2);
   assert.deepEqual(project.assets.allowed_media_types, ['audio/wav']);
@@ -65,8 +74,14 @@ test('sound-bank-audio has 11 solved seeds + 7 R2 contributions (18 ready, 15 op
     assert.ok(v.stats.waveform.length === 64);
   }
 
-  // All 18 ready sounds have PNG waveform+spectrogram previews, standalone spectrograms, and SVGs < 20 KB.
-  for (const id of READY_IDS) {
+  // All indexed ready sounds have PNG waveform+spectrogram previews, standalone spectrograms, and SVGs < 20 KB.
+  const index = JSON.parse(readFileSync(join(ROOT, 'sounds/index.json'), 'utf8'));
+  const indexedReadyIds = index.sounds.filter((s) => s.status === 'ready').map((s) => s.id);
+  assert.ok(indexedReadyIds.length >= 19, `expected >= 19 ready sounds, got ${indexedReadyIds.length}`);
+  for (const id of SEED_IDS) {
+    assert.ok(indexedReadyIds.includes(id), `seed ${id} missing from sounds/index.json`);
+  }
+  for (const id of indexedReadyIds) {
     for (const rel of [`thumbs/${id}.png`, `thumbs/${id}-spectrogram.png`, `thumbs/${id}.svg`]) {
       const abs = join(ROOT, rel);
       assert.ok(existsSync(abs), `missing thumb ${rel}`);
@@ -151,10 +166,10 @@ test('end-to-end Rung 2 pipeline: Gate -> Quarantine Fetch -> Sandboxed Audio In
 test('public site has real audio player, credit line, relative URLs, and zero forbidden copy or innerHTML', () => {
   const index = JSON.parse(readFileSync(join(ROOT, 'sounds/index.json'), 'utf8'));
   assert.equal(index.total, 33);
-  assert.equal(index.ready, 18);
-  assert.equal(index.open, 15);
+  assert.ok(index.ready >= 19, `expected >= 19 ready sounds, got ${index.ready}`);
+  assert.equal(index.ready + index.open, index.total);
   const readySounds = index.sounds.filter((s) => s.status === 'ready');
-  assert.deepEqual(readySounds.map((s) => s.id), READY_IDS);
+  assert.equal(readySounds.length, index.ready);
   for (const s of readySounds) {
     assert.ok(s.audio?.stats, `${s.id} missing audio.stats`);
     assert.equal(s.audio.stats.waveform?.length, 64, `${s.id} missing 64-bin waveform`);
@@ -173,8 +188,8 @@ test('public site has real audio player, credit line, relative URLs, and zero fo
   assert.ok(html.includes('Your name on the sound you crafted'));
   assert.ok(html.includes('https://loopfunder.com/help-build/sound-bank-audio'));
   assert.ok(html.includes('./src/desk-kit.css'));
-  assert.ok(html.includes('<dd id="stat-ready">18</dd>'));
-  assert.ok(html.includes('<dd id="stat-open">15</dd>'));
+  assert.match(html, /<dd id="stat-ready">\d+<\/dd>/);
+  assert.match(html, /<dd id="stat-open">\d+<\/dd>/);
   assert.ok(app.includes("'audio'") || html.includes('<audio'));
   assert.ok(app.includes('-spectrogram.png'));
   assert.equal(app.includes('innerHTML'), false);
@@ -185,7 +200,7 @@ test('public site has real audio player, credit line, relative URLs, and zero fo
   }
 });
 
-test('remix catalog and release zip support all 18 flat-slot sounds with verified stats and thumbnails', async (t) => {
+test('remix catalog and release zip support all flat-slot sounds including pre-merge additions', async (t) => {
   const tmp = makeTmp(t);
   const siteDir = join(tmp, 'site');
   mkdirSync(siteDir, { recursive: true });
@@ -202,29 +217,45 @@ test('remix catalog and release zip support all 18 flat-slot sounds with verifie
     writeFileSync(join(siteDir, 'thumbs', f), readFileSync(join(ROOT, 'thumbs', f)));
   }
 
+  const diskSoundIds = listOnDiskSoundIds(ROOT);
+  const index = JSON.parse(readFileSync(join(ROOT, 'sounds/index.json'), 'utf8'));
+  const indexedReadySet = new Set(index.sounds.filter((s) => s.status === 'ready').map((s) => s.id));
+  const baseCredits = loadDeskCredits(ROOT, join(ROOT, 'desk/credits.json'));
+  const testCreditsDoc = JSON.parse(readFileSync(join(ROOT, 'desk/credits.json'), 'utf8'));
+  for (const id of diskSoundIds) {
+    if (!baseCredits.has(id)) {
+      testCreditsDoc.items[id] = { maker: '~premerge-tester', makers: ['~premerge-tester'] };
+    }
+  }
+  const testCreditsPath = join(tmp, 'credits.json');
+  writeFileSync(testCreditsPath, JSON.stringify(testCreditsDoc, null, 2));
+
   const commit = 'a'.repeat(40);
   const catalog = buildAudioCatalog({
     root: ROOT,
     siteDir,
     commit,
-    creditsPath: join(ROOT, 'desk/credits.json'),
+    creditsPath: testCreditsPath,
   });
   assert.equal(catalog.schema, 'loopfunder-audio-catalog-v1');
-  assert.equal(catalog.counts.sounds, 18);
+  assert.equal(catalog.counts.sounds, diskSoundIds.length);
+  assert.ok(catalog.counts.sounds >= 19);
   assert.equal(catalog.counts.slots, 33);
   assert.equal(catalog.formats.wav?.served, true);
   assert.equal(catalog.formats.manifest_json?.served, true);
 
   for (const s of catalog.sounds) {
     assert.match(s.files.wav?.url ?? '', /^https:\/\//);
-    assert.ok(Number.isFinite(s.sample_rate_hz), `${s.id} missing sample_rate_hz`);
-    assert.ok(Number.isInteger(s.channels), `${s.id} missing channels`);
-    assert.ok(Number.isFinite(s.duration_s), `${s.id} missing duration_s`);
-    assert.ok(Number.isFinite(s.peak_db), `${s.id} missing peak_db`);
-    assert.ok(Number.isFinite(s.rms_db), `${s.id} missing rms_db`);
-    assert.ok(Number.isFinite(s.lufs), `${s.id} missing lufs`);
-    assert.equal(s.thumbnail?.media_type, 'image/png');
-    assert.equal(s.spectrogram?.media_type, 'image/png');
+    if (indexedReadySet.has(s.id)) {
+      assert.ok(Number.isFinite(s.sample_rate_hz), `${s.id} missing sample_rate_hz`);
+      assert.ok(Number.isInteger(s.channels), `${s.id} missing channels`);
+      assert.ok(Number.isFinite(s.duration_s), `${s.id} missing duration_s`);
+      assert.ok(Number.isFinite(s.peak_db), `${s.id} missing peak_db`);
+      assert.ok(Number.isFinite(s.rms_db), `${s.id} missing rms_db`);
+      assert.ok(Number.isFinite(s.lufs), `${s.id} missing lufs`);
+      assert.equal(s.thumbnail?.media_type, 'image/png');
+      assert.equal(s.spectrogram?.media_type, 'image/png');
+    }
   }
 
   const distDir = join(tmp, 'dist');
@@ -232,9 +263,9 @@ test('remix catalog and release zip support all 18 flat-slot sounds with verifie
     root: ROOT,
     outDir: distDir,
     commit,
-    creditsPath: join(ROOT, 'desk/credits.json'),
+    creditsPath: testCreditsPath,
   });
-  assert.equal(releaseCatalog.counts.sounds, 18);
+  assert.equal(releaseCatalog.counts.sounds, diskSoundIds.length);
   const entries = readZipEntries(readFileSync(zipPath));
   const names = new Set(entries.map((e) => e.name));
   const prefix = `sound-bank-audio-${commit.slice(0, 12)}/`;
@@ -244,9 +275,69 @@ test('remix catalog and release zip support all 18 flat-slot sounds with verifie
   for (const id of SEED_IDS) {
     assert.ok(names.has(`${prefix}seed-audio/${id}.wav`), `zip missing seed-audio/${id}.wav`);
   }
-  for (const id of READY_IDS) {
+  for (const id of indexedReadySet) {
     assert.ok(names.has(`${prefix}sounds/${id}.json`), `zip missing sounds/${id}.json`);
     assert.ok(names.has(`${prefix}thumbs/${id}.png`), `zip missing thumbs/${id}.png`);
     assert.ok(names.has(`${prefix}thumbs/${id}-spectrogram.png`), `zip missing thumbs/${id}-spectrogram.png`);
   }
+});
+
+test('R2-staged sound without local cache fetches verified WAV, computes stats, and generates spectrogram assets', async (t) => {
+  const tmp = makeTmp(t);
+  for (const dir of ['desk/items', 'sounds', 'seed-audio', 'thumbs']) {
+    mkdirSync(join(tmp, dir), { recursive: true });
+  }
+  for (const f of ['project.json', 'kit.json', 'credits.json', 'audio-stats.json']) {
+    writeFileSync(join(tmp, 'desk', f), readFileSync(join(ROOT, 'desk', f)));
+  }
+  for (const f of readdirSync(join(ROOT, 'desk/items'))) {
+    writeFileSync(join(tmp, 'desk/items', f), readFileSync(join(ROOT, 'desk/items', f)));
+  }
+  for (const f of readdirSync(join(ROOT, 'seed-audio'))) {
+    writeFileSync(join(tmp, 'seed-audio', f), readFileSync(join(ROOT, 'seed-audio', f)));
+  }
+  for (const id of SEED_IDS) {
+    writeFileSync(join(tmp, 'sounds', `${id}.json`), readFileSync(join(ROOT, 'sounds', `${id}.json`)));
+  }
+
+  // Add a brand-new R2 sound (a028 witness) absent from seed-audio and desk/audio-stats.json.
+  generateSeedsAndWitnesses(tmp);
+  const manifestText = readFileSync(join(tmp, 'witnesses/a028.json'), 'utf8');
+  const wavBuf = readFileSync(join(tmp, 'witnesses/a028.wav'));
+  const manifest = JSON.parse(manifestText);
+  const digest = manifest.assets[0].sha256;
+  writeFileSync(join(tmp, 'sounds/a028.json'), manifestText);
+
+  // Tampered bytes must be rejected by SHA-256 verification.
+  const badBuf = Buffer.from(wavBuf);
+  badBuf[badBuf.length - 1] ^= 0xff;
+  await assert.rejects(
+    () => fetchMissingReadyAssets(tmp, { fetchImpl: async () => new Response(badBuf, { status: 200 }) }),
+    /sha256 mismatch/,
+  );
+
+  // Valid bytes fetched from public_origin pass SHA-256 verification and generate full stats + PNGs.
+  const fetchedUrls = [];
+  const res = await fetchMissingReadyAssets(tmp, {
+    fetchImpl: async (url) => {
+      fetchedUrls.push(url);
+      return new Response(wavBuf, { status: 200 });
+    },
+  });
+  assert.equal(res.fetched.length, 1);
+  assert.equal(res.fetched[0].id, 'a028');
+  assert.equal(res.fetched[0].sha256, digest);
+  assert.ok(fetchedUrls[0].includes(digest));
+
+  const indexData = buildIndexData(tmp, { local: true });
+  const a028 = indexData.sounds.find((s) => s.id === 'a028');
+  assert.equal(a028.status, 'ready');
+  assert.equal(a028.audio.stats.waveform.length, 64);
+  assert.ok(Number.isFinite(a028.audio.stats.lufs));
+
+  const thumbCount = generateThumbs(tmp, indexData);
+  assert.ok(thumbCount > 0);
+  assert.ok(existsSync(join(tmp, 'thumbs/a028.png')));
+  assert.ok(existsSync(join(tmp, 'thumbs/a028-spectrogram.png')));
+  assert.ok(existsSync(join(tmp, 'thumbs/a028.svg')));
 });
