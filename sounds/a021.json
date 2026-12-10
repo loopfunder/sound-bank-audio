@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a021",
+  "title": "Taut Longbow String Twang with Arrow Whip",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "Kestrel Workshop modal string synthesis (numpy)",
+    "notes": "Original synthesis of a wooden longbow release: a plucked string modelled as decaying inharmonic partials with a downward tension-release pitch bend from 118 Hz to 96 Hz, a short pluck transient, a low wooden limb thump, slight limb wobble, and a brief band-limited air whip for the departing arrow. No source recordings were used.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "63ae3d8bc4a57928ccc6f7298010e12afcec6c8c6a77c2be009187b18cfd9dc3",
+      "bytes": 120044,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a021-longbow-twang.wav"
+    }
+  ]
+}
