@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a029",
+  "title": "Four Ticks in a Mahogany Case",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "Procedural escapement with wooden cabinet impulse response",
+    "notes": "Four seconds of alternating pallet contacts at 60 ticks per minute. A second click, fine wheel noise and the lower case resonance follow each release. Cut between teeth for looping. All sounds synthesized from scratch.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "5141ed7a0695a7e1a91dcaacd9ceabc31cf962940e37ba213c73d20154318bd3",
+      "bytes": 1152044,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a029.wav"
+    }
+  ]
+}
