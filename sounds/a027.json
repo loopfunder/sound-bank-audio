@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a027",
+  "title": "Still Water · Felt on Bronze",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "Split-mode bronze resonance with a filtered felt impact",
+    "notes": "A single soft strike excites seven pairs of modes. The two lowest voices drift through one another as a short room reflection falls away. Original synthesis without recorded samples.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "fb191153ebcfb7f45b5fd3ba4fbcfa57559120e08c12c04535979bc17dd20155",
+      "bytes": 805004,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a027.wav"
+    }
+  ]
+}
