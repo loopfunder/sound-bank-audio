@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a033",
+  "title": "A Key for the Little Wren",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "Original score for a simulated steel comb and pinned cylinder",
+    "notes": "Eight short bars in 2/8. A bright descending figure turns upward, then settles into a rolled D major chord. Each pin plucks a separate tine above a quiet governor. Original composition and synthesis without external samples.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "f93a721ce735ecd10624a0caaa2f5c5d34149fad43b009bcf58ccad4ac13a389",
+      "bytes": 1438604,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a033.wav"
+    }
+  ]
+}
