@@ -14,18 +14,18 @@
 
   <header class="hero">
     <div class="hero-inner">
-      <p class="eyebrow">Loopfunder Help Build · Capability Rung 2 · Verified PCM WAV</p>
+      <p class="eyebrow">Loopfunder · Verified PCM WAV</p>
       <h1>Sound Bank Audio</h1>
       <p class="credit-line">Your name on the sound you crafted.</p>
       <p class="lead">
-        Thirty-three sound effect slots for games, tools, and interfaces. Trigger every verified PCM WAV clip right in your browser with keyboard shortcuts, pitch and gain controls, a live signal scope, a sixteen-step groove bar, and direct ZIP export.
+        Play a sound, tune its pitch or build a beat. ZIP packs include credits.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#sfx-studio">Open SFX Soundboard</a>
-        <a class="btn btn-ghost" href="https://loopfunder.com/help-build/sound-bank-audio">Contribute a sound with your own agent</a>
-        <a class="btn btn-ghost" href="#bank">Browse all 33 slots</a>
+        <a class="btn btn-primary" href="#sfx-studio">Play pads</a>
+        <a class="btn btn-ghost" href="#catalog">Find sounds</a>
+        <a class="btn btn-ghost" href="https://loopfunder.com/help-build/sound-bank-audio">Contribute</a>
       </div>
-      <dl class="stats-bar" aria-label="Sound bank progress">
+      <dl class="stats-bar" aria-label="Sound bank progress" aria-busy="true">
         <div class="stat-pill stat-ready"><dt>Ready to play</dt><dd id="stat-ready">19</dd></div>
         <div class="stat-pill"><dt>Open slots</dt><dd id="stat-open">14</dd></div>
         <div class="stat-pill"><dt>Total pads</dt><dd id="stat-total">33</dd></div>
@@ -38,18 +38,19 @@
     <section id="sfx-studio" class="studio" aria-label="Browser SFX Soundboard">
       <div class="studio-header">
         <div class="studio-title-group">
-          <p class="studio-kicker">Interactive Sampler · 19 Verified Clips</p>
+          <p class="studio-kicker">Interactive Sampler</p>
           <h2>Browser SFX Soundboard</h2>
         </div>
         <div class="master-bar">
-          <span class="shortcut-pill" aria-label="Keyboard shortcuts">Keys 1-9 · Q-O · A-L · Esc Stop</span>
+          <button type="button" id="shortcut-toggle" class="chip" aria-pressed="true" aria-describedby="shortcut-legend">Pad keys on</button>
+          <span id="shortcut-legend" class="shortcut-pill">Esc to stop</span>
           <label class="master-slider">
             <span>Master</span>
             <input id="master-volume" type="range" min="0" max="100" value="90" step="1" aria-label="Master volume">
             <output id="master-volume-value" for="master-volume">90%</output>
           </label>
           <span id="voice-count" class="voice-badge" aria-live="polite">0 voices</span>
-          <button id="panic-btn" type="button" class="btn btn-danger" title="Stop all playing sounds and sequencer (Escape)">Stop All</button>
+          <button id="panic-btn" type="button" aria-keyshortcuts="Escape" class="btn btn-danger" title="Stop all playing sounds and sequencer (Escape)">Stop All</button>
         </div>
       </div>
 
@@ -57,7 +58,7 @@
         <div class="scope-card">
           <div class="scope-card-head">
             <span class="scope-label">Live Oscilloscope</span>
-            <span id="scope-status" class="scope-status">Ready · Press a pad or keys 1-9, Q-O, A-L</span>
+            <span id="scope-status" class="scope-status">Loading pads…</span>
           </div>
           <canvas id="live-scope-canvas" class="scope-canvas" width="720" height="128" aria-label="Live audio oscilloscope display"></canvas>
         </div>
@@ -71,10 +72,10 @@
         </div>
       </div>
 
-      <div class="pack-toolbar" aria-label="Batch download controls">
+      <div class="pack-toolbar" role="group" aria-label="Batch download controls">
         <div class="pack-toolbar-left">
-          <span id="selection-count" class="selection-count">0 of 19 selected</span>
-          <button id="select-all-btn" type="button" class="chip">Select All 19</button>
+          <span id="selection-count" class="selection-count">0 selected</span>
+          <button id="select-all-btn" type="button" class="chip">Select all</button>
           <button id="clear-selection-btn" type="button" class="chip">Clear</button>
         </div>
         <div class="pack-toolbar-right">
@@ -85,7 +86,7 @@
 
       <div id="soundboard-grid" class="soundboard-grid" role="group" aria-label="Keyboard-mapped sound pads"></div>
 
-      <div class="pad-inspector" aria-label="Selected pad controls">
+      <div class="pad-inspector" role="group" aria-label="Selected pad controls">
         <div class="inspector-top">
           <div class="inspector-identity">
             <span id="inspector-key" class="keycap keycap-lg">1</span>
@@ -95,7 +96,7 @@
                 <h3 id="inspector-title">Select a pad</h3>
                 <span id="inspector-category" class="cat-tag">UI</span>
               </div>
-              <p id="inspector-sub" class="inspector-sub">Click any pad or press keys 1-9 and Q-O to trigger.</p>
+              <p id="inspector-sub" class="inspector-sub">Tap a pad to play it.</p>
             </div>
           </div>
           <div class="inspector-actions">
@@ -138,7 +139,7 @@
         </div>
       </div>
 
-      <div id="step-sequencer" class="sequencer" aria-label="Sixteen-step trigger sequencer">
+      <div id="step-sequencer" class="sequencer" role="group" aria-label="Sixteen-step trigger sequencer">
         <div class="seq-header">
           <div class="seq-title-wrap">
             <span class="scope-label">16-Step Trigger Sequencer</span>
@@ -156,15 +157,15 @@
             <button id="seq-clear-all-btn" type="button" class="btn btn-ghost btn-sm">Clear All</button>
           </div>
         </div>
-        <div id="seq-lanes" class="seq-lanes" aria-label="Active sequencer pad lanes"></div>
+        <div id="seq-lanes" class="seq-lanes" role="group" aria-label="Active sequencer pad lanes"></div>
         <div id="seq-steps" class="seq-steps" role="group" aria-label="Sixteen sequence steps for selected pad"></div>
       </div>
     </section>
 
-    <section class="catalog-divider" aria-label="Full sound bank catalog">
+    <section id="catalog" class="catalog-divider" aria-label="Full sound bank catalog">
       <div class="catalog-divider-head">
-        <h2>Full 33-Slot Bank and Slot Specifications</h2>
-        <p class="catalog-divider-sub">Inspect verified acoustic metrics, spectrograms, provenance manifests, and open slots ready for new contributions.</p>
+        <h2>Find a sound</h2>
+        <p class="catalog-divider-sub">Select a sound for its player and credits, or explore requests for new sounds.</p>
       </div>
     </section>
 
@@ -185,19 +186,20 @@
       </div>
       <label class="search-box">
         <span class="sr-only">Search sounds by id, title, or crafter</span>
-        <input id="search-input" type="search" placeholder="Search id, sound, or handle..." autocomplete="off">
+        <input id="search-input" type="search" aria-controls="pad-grid" placeholder="Search sounds, IDs or makers" autocomplete="off">
       </label>
+      <button id="reset-filters" type="button" class="chip" disabled>Reset filters</button>
     </section>
 
     <div class="layout">
-      <aside id="detail-panel" class="detail-panel" aria-label="Selected sound player and specs">
-        <div id="detail-content"></div>
-      </aside>
-
       <section id="bank" class="bank-section" aria-label="Sound pads">
         <p class="bank-caption" id="bank-caption" aria-live="polite">Loading sound bank...</p>
         <div id="pad-grid" class="pad-grid" role="list"></div>
       </section>
+
+      <aside id="detail-panel" class="detail-panel" aria-label="Selected sound player and specs">
+        <div id="detail-content"></div>
+      </aside>
     </div>
   </main>
 

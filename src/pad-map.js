@@ -54,6 +54,15 @@ export function mapReadySoundsToPads(sounds) {
   }));
 }
 
+export function padKeyLegend(pads) {
+  const rows = [];
+  for (const { row, key } of pads) {
+    if (!PAD_KEY_SET.has(key)) continue;
+    (rows[row] ??= []).push(key);
+  }
+  return rows.map(keys => keys.length === 1 ? keys[0] : `${keys[0]}–${keys.at(-1)}`).join(' · ');
+}
+
 export function clampRate(value) {
   const n = Number(value);
   if (!Number.isFinite(n)) return DEFAULT_RATE;

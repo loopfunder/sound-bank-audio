@@ -1,4 +1,4 @@
-// Web Audio playback engine for the 18-pad Browser SFX Soundboard.
+// Web Audio playback engine for the Browser SFX Soundboard.
 // Handles lazy AudioContext init, CORS WAV fetch/decode caching, per-pad pitch/gain/loop,
 // real-time oscilloscope + stereo dB level metering, and a lookahead 16-step sequencer.
 
@@ -61,6 +61,9 @@ export class SoundboardEngine {
     this.peakCache = new Map();
     this.decodePromises = new Map();
 
+    // A trigger can be stopped while a shared WAV is still fetching or decoding.
+    // Cancel the request to play, keeping the cached media for other listeners.
+    this.pending = new Set();
     this.voices = new Map();
     this.nextVoiceId = 1;
 
@@ -182,7 +185,14 @@ export class SoundboardEngine {
     return this.peakCache.get(soundId) ?? null;
   }
 
+  hasPendingTriggers() {
+    return this.pending.size > 0;
+  }
+
   hasActiveLoop(soundId) {
+    for (const request of this.pending) {
+      if (request.soundId === soundId && request.loop) return true;
+    }
     for (const v of this.voices.values()) {
       if (v.soundId === soundId && v.loop) return true;
     }
@@ -208,22 +218,32 @@ export class SoundboardEngine {
     return Math.min(1, elapsed / latest.duration);
   }
 
-  async trigger(sound, settings, { when = null, toggleLoop = false } = {}) {
+  async trigger(sound, settings, { when = null, toggleLoop = false, sequenced = false } = {}) {
     const ctx = this.ensureContext();
-    const rate = clampRate(settings?.rate ?? 1);
-    const gain = clampGain(settings?.gain ?? 1);
-    const loop = Boolean(settings?.loop);
-
-    if (toggleLoop && loop && this.hasActiveLoop(sound.id)) {
+    const request = {
+      soundId: sound.id,
+      rate: clampRate(settings?.rate ?? 1),
+      gain: clampGain(settings?.gain ?? 1),
+      loop: !sequenced && Boolean(settings?.loop),
+      sequenced,
+    };
+    if (request.loop) {
+      const toggledOff = toggleLoop && this.hasActiveLoop(sound.id);
       this.stopPad(sound.id);
-      return { stoppedLoop: true };
+      if (toggledOff) return { stoppedLoop: true };
     }
 
-    if (loop) {
-      this.stopPad(sound.id);
+    this.pending.add(request);
+    let buffer;
+    try {
+      buffer = await this.loadBuffer(sound);
+    } catch (error) {
+      if (!this.pending.delete(request)) return { cancelled: true };
+      throw error;
     }
+    if (!this.pending.delete(request)) return { cancelled: true };
 
-    const buffer = await this.loadBuffer(sound);
+    const { rate, gain, loop } = request;
     const startTime = when !== null ? Math.max(ctx.currentTime, when) : ctx.currentTime;
 
     const source = ctx.createBufferSource();
@@ -241,6 +261,7 @@ export class SoundboardEngine {
     const voice = {
       id: voiceId,
       soundId: sound.id,
+      sequenced,
       source,
       gainNode,
       startedAt: startTime,
@@ -273,22 +294,30 @@ export class SoundboardEngine {
     const gain = clampGain(settings?.gain ?? 1);
     const loop = Boolean(settings?.loop);
 
+    for (const request of this.pending) {
+      if (request.soundId !== soundId) continue;
+      Object.assign(request, { rate, gain, loop: !request.sequenced && loop });
+    }
+
     for (const v of this.voices.values()) {
       if (v.soundId !== soundId) continue;
       v.rate = rate;
-      v.loop = loop;
+      v.loop = !v.sequenced && loop;
       v.source.playbackRate.setTargetAtTime(rate, now, 0.015);
       v.gainNode.gain.setTargetAtTime(gain, now, 0.015);
-      v.source.loop = loop;
+      v.source.loop = v.loop;
     }
   }
 
-  stopPad(soundId) {
+  stopMatching(matches) {
+    for (const request of this.pending) {
+      if (matches(request)) this.pending.delete(request);
+    }
     if (!this.ctx) return;
     const now = this.ctx.currentTime;
     let stopped = false;
     for (const [id, v] of this.voices.entries()) {
-      if (v.soundId !== soundId) continue;
+      if (!matches(v)) continue;
       this.voices.delete(id);
       stopped = true;
       try {
@@ -303,23 +332,13 @@ export class SoundboardEngine {
     if (stopped) this.onVoiceChange();
   }
 
+  stopPad(soundId) {
+    this.stopMatching(v => v.soundId === soundId);
+  }
+
   stopAll() {
     this.stopSequencer();
-    if (!this.ctx) return;
-    const now = this.ctx.currentTime;
-    const entries = [...this.voices.entries()];
-    this.voices.clear();
-    for (const [, v] of entries) {
-      try {
-        v.gainNode.gain.cancelScheduledValues(now);
-        v.gainNode.gain.setValueAtTime(v.gainNode.gain.value, now);
-        v.gainNode.gain.linearRampToValueAtTime(0.0001, now + 0.012);
-        v.source.stop(now + 0.015);
-      } catch {
-        // Already ended
-      }
-    }
-    this.onVoiceChange();
+    this.stopMatching(() => true);
   }
 
   setBpm(bpm) {
@@ -333,24 +352,25 @@ export class SoundboardEngine {
     this.seqNextStep = 0;
     this.seqCurrentStep = -1;
     this.seqNextNoteTime = ctx.currentTime + 0.03;
-    this.seqCallbacks = { getStepTriggers };
+    const session = { getStepTriggers };
+    this.seqCallbacks = session;
 
     const scheduleAheadSec = 0.12;
     const lookaheadMs = 25;
 
     const tick = () => {
-      if (!this.seqRunning || !this.ctx) return;
+      if (this.seqCallbacks !== session || !this.ctx) return;
       while (this.seqNextNoteTime < this.ctx.currentTime + scheduleAheadSec) {
         const step = this.seqNextStep;
         const when = this.seqNextNoteTime;
-        const triggers = this.seqCallbacks.getStepTriggers(step) || [];
+        const triggers = session.getStepTriggers(step) || [];
         for (const { sound, settings } of triggers) {
-          this.trigger(sound, { ...settings, loop: false }, { when }).catch(() => {});
+          this.trigger(sound, settings, { when, sequenced: true }).catch(() => {});
         }
         const delayMs = Math.max(0, (when - this.ctx.currentTime) * 1000);
         const triggeredIds = triggers.map((t) => t.sound.id);
         window.setTimeout(() => {
-          if (!this.seqRunning) return;
+          if (this.seqCallbacks !== session) return;
           this.seqCurrentStep = step;
           this.onStep(step, triggeredIds);
         }, delayMs);
@@ -367,6 +387,8 @@ export class SoundboardEngine {
 
   stopSequencer() {
     this.seqRunning = false;
+    this.seqCallbacks = null;
+    this.stopMatching(v => v.sequenced);
     if (this.seqTimer !== null) {
       window.clearInterval(this.seqTimer);
       this.seqTimer = null;
