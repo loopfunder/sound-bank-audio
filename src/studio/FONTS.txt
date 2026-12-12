@@ -1,0 +1,15 @@
+Type in the Loopfunder collection
+
+The bundled fonts use the SIL Open Font License 1.1. The copies supplied with each family are included here. The following copyright notices are transcribed from the embedded font files.
+
+fraunces.woff2
+Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
+fraunces-OFL.txt
+
+outfit.woff2
+Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
+outfit-OFL.txt
+
+plex-mono-500.woff2
+Copyright 2017 IBM Corp. All rights reserved.
+ibmplexmono-OFL.txt

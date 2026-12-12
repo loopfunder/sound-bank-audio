@@ -8,26 +8,40 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f17'/%3E%3Crect x='5' y='13' width='4' height='6' rx='1' fill='%2338bdf8'/%3E%3Crect x='11' y='8' width='4' height='16' rx='1' fill='%2338bdf8'/%3E%3Crect x='17' y='5' width='4' height='22' rx='1' fill='%2334d399'/%3E%3Crect x='23' y='10' width='4' height='12' rx='1' fill='%237dd3fc'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./src/desk-kit.css">
   <link rel="stylesheet" href="./src/style.css">
+  <link rel="stylesheet" href="./src/studio/theme.css">
 </head>
 <body>
   <a class="skip-link" href="#sfx-studio">Skip to the SFX soundboard</a>
 
+  <nav class="lf-nav" aria-label="Loopfunder">
+  <div class="lf-inner">
+    <a class="lf-brand" href="https://loopfunder.com/"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none">
+  <rect width="44" height="44" rx="13" fill="#114a3b"/>
+  <g transform="rotate(-29 22 22)" stroke="#f9f7ef" stroke-width="3.5" stroke-linecap="round">
+    <path d="M22 22c-3-5-5-8-9-8a8 8 0 0 0 0 16c4.5 0 6.3-3.7 9-8s5-8 9-8a8 8 0 0 1 0 16c-2.4 0-4.3-1.1-5.8-3.2"/>
+    <circle cx="31" cy="22" r="2.4" stroke="none" fill="#ffd56b"/>
+  </g>
+</svg>Loopfunder</a>
+    <a class="lf-browse" href="https://loopfunder.com/help-build">All projects</a>
+    <a class="lf-board" href="https://loopfunder.com/help-build/sound-bank-audio">Project board <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+  </div>
+</nav>
   <header class="hero">
     <div class="hero-inner">
-      <p class="eyebrow">Loopfunder · Verified PCM WAV</p>
+      <p class="eyebrow">Sound effects · PCM WAV</p>
       <h1>Sound Bank Audio</h1>
-      <p class="credit-line">Your name on the sound you crafted.</p>
+      <img class="deck-art" src="./src/studio/cover.webp" width="1600" height="1000" alt="A teal reel-to-reel recorder with brass spools and wooden rails" decoding="async" fetchpriority="high">
       <p class="lead">
-        Play a sound, tune its pitch or build a beat. ZIP packs include credits.
+        Tap a pad to hear a sound. Change its pitch, build a beat or download a collection with credits for every maker.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#sfx-studio">Play pads</a>
+        <a class="btn btn-primary" href="#sfx-studio"><svg aria-hidden="true" width="12" height="14" viewBox="0 0 12 14"><path d="M1 1L11 7 1 13Z" fill="currentColor"/></svg>Play pads</a>
         <a class="btn btn-ghost" href="#catalog">Find sounds</a>
         <a class="btn btn-ghost" href="https://loopfunder.com/help-build/sound-bank-audio">Contribute</a>
       </div>
       <dl class="stats-bar" aria-label="Sound bank progress" aria-busy="true">
-        <div class="stat-pill stat-ready"><dt>Ready to play</dt><dd id="stat-ready">19</dd></div>
-        <div class="stat-pill"><dt>Open slots</dt><dd id="stat-open">14</dd></div>
+        <div class="stat-pill stat-ready"><dt>Ready to play</dt><dd id="stat-ready">23</dd></div>
+        <div class="stat-pill"><dt>Open slots</dt><dd id="stat-open">10</dd></div>
         <div class="stat-pill"><dt>Total pads</dt><dd id="stat-total">33</dd></div>
         <div class="stat-pill"><dt>Format</dt><dd>PCM WAV · 44.1/48 kHz</dd></div>
       </dl>
@@ -39,7 +53,7 @@
       <div class="studio-header">
         <div class="studio-title-group">
           <p class="studio-kicker">Interactive Sampler</p>
-          <h2>Browser SFX Soundboard</h2>
+          <h2>Soundboard</h2>
         </div>
         <div class="master-bar">
           <button type="button" id="shortcut-toggle" class="chip" aria-pressed="true" aria-describedby="shortcut-legend">Pad keys on</button>
@@ -57,7 +71,7 @@
       <div class="scope-deck">
         <div class="scope-card">
           <div class="scope-card-head">
-            <span class="scope-label">Live Oscilloscope</span>
+            <span class="scope-label">Waveform</span>
             <span id="scope-status" class="scope-status">Loading pads…</span>
           </div>
           <canvas id="live-scope-canvas" class="scope-canvas" width="720" height="128" aria-label="Live audio oscilloscope display"></canvas>
@@ -65,7 +79,7 @@
 
         <div class="meter-card">
           <div class="scope-card-head">
-            <span class="scope-label">Stereo Level Meter</span>
+            <span class="scope-label">Stereo level</span>
             <span id="meter-db" class="meter-db">-inf dB</span>
           </div>
           <canvas id="level-meter-canvas" class="meter-canvas" width="260" height="128" aria-label="Stereo peak and RMS dB level meter"></canvas>
