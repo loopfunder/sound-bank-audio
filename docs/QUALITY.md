@@ -2,6 +2,8 @@
 
 Every submitted audio asset is decoded and inspected inside an isolated, network-free container using `tools/desk-check/inspectors/audio.mjs` and `tools/desk-check/audio-asset.mjs`.
 
+Try the [illustrated listening guide](LISTENING.md) to hear a sound in layers and audition your own WAV locally.
+
 ## Objective checks
 
 Every slot in `desk/items/<id>.json` declares numeric bounds in `spec` that the binary inspector enforces deterministically:

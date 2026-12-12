@@ -44,12 +44,28 @@ export function registryFacts(audio) {
     rows.push({ label: 'RMS', value: `${st.rms_db} dBFS` });
   }
 
-  const origin = isText(audio.provenance?.origin) ? audio.provenance.origin : 'synthesized';
+  const origin = audio.provenance?.origin;
   const generator = audio.provenance?.generator;
-  rows.push({ label: 'Origin', value: isText(generator) ? `${origin} (${generator})` : origin });
+  if (isText(origin)) {
+    rows.push({ label: 'Origin', value: isText(generator) ? `${origin} (${generator})` : origin });
+  } else if (isText(generator)) {
+    rows.push({ label: 'Generator', value: generator });
+  }
   rows.push({ label: 'SHA-256', value: `${audio.sha256.slice(0, 16)}...` });
 
   return { rows, missing, needsMediaDuration: missing.includes('duration') };
+}
+
+// Keep the publisher's exact credit. A cached catalog can lag a replacement
+// WAV or a maker correction, even when the slot ID stays the same.
+export function verifiedCredit(sound, catalog) {
+  if (catalog?.project?.slug !== 'sound-bank-audio' || !Array.isArray(catalog.sounds)) return null;
+  const audio = sound?.audio;
+  if (sound?.status !== 'ready' || !audio || !/^[a-f0-9]{64}$/.test(audio.sha256)) return null;
+  const row = catalog.sounds.find(entry => entry?.id === sound.id);
+  if (!row || row.title !== sound.title || row.files?.wav?.sha256 !== audio.sha256 ||
+      row.maker !== audio.author || row.licence !== audio.licence) return null;
+  return isText(row.credit) && row.credit.trim() ? row.credit : null;
 }
 
 // `seconds` is HTMLMediaElement.duration. It is NaN before metadata loads and Infinity for a

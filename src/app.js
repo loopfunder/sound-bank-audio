@@ -1,9 +1,10 @@
-// Sound Bank Audio client: interactive 18-pad Browser SFX Soundboard + full 33-slot catalog.
+// Sound Bank Audio client: interactive Browser SFX Soundboard + full 33-slot catalog.
 // All data strings are rendered strictly via textContent (never raw HTML injection).
 
 import { SoundboardEngine } from './pad-engine.js';
 import {
   buildPresetPatterns,
+  catalogFollowsPad,
   clampBpm,
   clampGain,
   clampRate,
@@ -12,12 +13,14 @@ import {
   DEFAULT_BPM,
   formatDurationMs,
   mapReadySoundsToPads,
+  matchesCatalog,
   normalizePadKey,
+  padKeyLegend,
   rateToSemitones,
   SEQUENCER_PRESETS,
   STEP_COUNT,
 } from './pad-map.js';
-import { mediaDurationIndex, mediaDurationMs, registryFacts, unmeasuredNote } from './sound-facts.js';
+import { mediaDurationIndex, mediaDurationMs, registryFacts, unmeasuredNote, verifiedCredit } from './sound-facts.js';
 import { buildStoreZip } from './zip-builder.js';
 
 const siteRoot = new URL('../', import.meta.url);
@@ -43,6 +46,7 @@ const state = {
   bpm: DEFAULT_BPM,
   activeStep: -1,
   zipBusy: false,
+  shortcuts: true,
   lastTriggeredTitle: '',
 };
 
@@ -224,7 +228,8 @@ function syncVoiceIndicators() {
   const count = engine.activeVoiceCount();
   const voiceEl = document.getElementById('voice-count');
   if (voiceEl) {
-    voiceEl.textContent = `${count} ${count === 1 ? 'voice' : 'voices'}`;
+    const label = `${count} ${count === 1 ? 'voice' : 'voices'}`;
+    if (voiceEl.textContent !== label) voiceEl.textContent = label;
     voiceEl.classList.toggle('active', count > 0);
   }
   const statusEl = document.getElementById('scope-status');
@@ -234,7 +239,7 @@ function syncVoiceIndicators() {
     } else if (engine.seqRunning) {
       statusEl.textContent = `Sequencer running · ${state.bpm} BPM`;
     } else {
-      statusEl.textContent = 'Ready · Press a pad or keys 1-9, Q-O';
+      statusEl.textContent = 'Ready · Tap a pad';
     }
   }
   for (const pad of state.pads) {
@@ -254,7 +259,8 @@ function triggerPadById(soundId, { select = true, toggleLoop = false } = {}) {
   state.lastTriggeredTitle = pad.sound.title;
   flashPad(soundId, Math.max(180, Math.min(480, Math.round((pad.sound.audio.stats?.duration_ms ?? 260) / settings.rate))));
 
-  engine.trigger(pad.sound, settings, { toggleLoop }).then(() => {
+  engine.trigger(pad.sound, settings, { toggleLoop }).then(result => {
+    if (result.cancelled) return;
     syncVoiceIndicators();
     if (state.selectedPadId === soundId) {
       const label = document.getElementById('preview-source-label');
@@ -277,6 +283,7 @@ function selectPad(soundId, { syncCatalog = false } = {}) {
     const isSelected = card.dataset.padId === soundId;
     card.classList.toggle('selected', isSelected);
     card.setAttribute('data-selected', String(isSelected));
+    card.querySelector('.sfx-trigger').setAttribute('aria-current', String(isSelected));
   }
 
   renderPadInspector();
@@ -284,7 +291,8 @@ function selectPad(soundId, { syncCatalog = false } = {}) {
   renderSequencerLanes();
 
   if (syncCatalog && state.selectedId !== soundId) {
-    selectSound(soundId, { updateHash: false, showDetail: false });
+    if (catalogFollowsPad(pad.sound, state, location.hash)) selectSound(soundId);
+    else if (document.querySelector('#detail-panel audio')?.paused === false) stopCatalogAudio();
   }
 }
 
@@ -315,7 +323,6 @@ function renderSoundboard() {
   for (const pad of state.pads) {
     const s = pad.sound;
     const id = s.id;
-    const settings = getPadSettings(id);
     const isSelected = state.selectedPadId === id;
     const isChecked = state.selectedForZip.has(id);
 
@@ -335,7 +342,6 @@ function renderSoundboard() {
       className: 'pad-select-check',
       'data-select-id': id,
       'aria-label': `Select ${s.title} for ZIP export`,
-      onClick: (ev) => ev.stopPropagation(),
       onChange: (ev) => {
         if (ev.target.checked) state.selectedForZip.add(id);
         else state.selectedForZip.delete(id);
@@ -350,36 +356,35 @@ function renderSoundboard() {
       title: `Download ${s.audio.filename}`,
       'aria-label': `Download ${s.audio.filename}`,
       text: '.wav',
-      onClick: (ev) => {
-        ev.stopPropagation();
-        downloadSingleWav(s);
-      },
+      onClick: () => downloadSingleWav(s),
     });
 
     const card = el('div', {
       className: `sfx-pad${isSelected ? ' selected' : ''}${isChecked ? ' checked' : ''}`,
-      role: 'button',
-      tabindex: '0',
       'data-pad-id': id,
       'data-key': pad.key,
       'data-active': 'false',
       'data-looping': 'false',
       'data-selected': String(isSelected),
-      'aria-label': `Pad ${pad.key}: ${s.title}, ${s.category}, ${formatDurationMs(s)}`,
-      onClick: () => triggerPadById(id, { select: true, toggleLoop: settings.loop }),
-      onKeydown: (ev) => {
-        if (ev.key === 'Enter' || ev.key === ' ') {
-          ev.preventDefault();
-          triggerPadById(id, { select: true, toggleLoop: getPadSettings(id).loop });
-        }
-      },
     }, [
+      // Each card has three sibling actions. The play target covers the card
+      // behind the download and checkbox, with no keyboard event forwarding.
+      el('button', {
+        type: 'button',
+        className: 'sfx-trigger',
+        'aria-label': `${s.title}, play pad ${pad.key}, ${s.category}, ${formatDurationMs(s)}`,
+        'aria-current': String(isSelected),
+        'aria-keyshortcuts': state.shortcuts ? pad.key : null,
+        onClick: () => triggerPadById(id, { select: true, toggleLoop: getPadSettings(id).loop }),
+        onKeydown: ev => {
+          if (ev.repeat && (ev.key === 'Enter' || ev.key === ' ')) ev.preventDefault();
+        },
+      }, [el('span', { className: 'sfx-pad-title', text: s.title })]),
       el('div', { className: 'sfx-pad-head' }, [
         el('span', { className: 'keycap', text: pad.key }),
         el('span', { className: 'pad-loop-led', text: 'LOOP', 'aria-hidden': 'true' }),
-        el('label', { className: 'pad-check-wrap', onClick: (ev) => ev.stopPropagation() }, [checkbox]),
+        el('label', { className: 'pad-check-wrap' }, [checkbox]),
       ]),
-      el('div', { className: 'sfx-pad-title', text: s.title }),
       el('div', { className: 'mini-scope', 'aria-hidden': 'true' }, miniBars),
       el('div', { className: 'sfx-pad-foot' }, [
         el('span', { className: `cat-tag ${categoryClass(s.category)}`, text: s.category }),
@@ -396,6 +401,8 @@ function renderSoundboard() {
 
 function renderPadInspector() {
   const pad = state.padById.get(state.selectedPadId);
+  const details = document.getElementById('pad-details-btn');
+  details.disabled = !pad;
   if (!pad) return;
   const s = pad.sound;
   const settings = getPadSettings(s.id);
@@ -403,6 +410,7 @@ function renderPadInspector() {
   const stSign = st > 0 ? '+' : '';
 
   document.getElementById('inspector-key').textContent = pad.key;
+  details.setAttribute('aria-label', `Details & credit for ${s.title}`);
   document.getElementById('inspector-id').textContent = s.id;
   document.getElementById('inspector-title').textContent = s.title;
 
@@ -410,8 +418,10 @@ function renderPadInspector() {
   catEl.textContent = s.category;
   catEl.className = `cat-tag ${categoryClass(s.category)}`;
 
-  document.getElementById('inspector-sub').textContent =
-    `${s.audio.author} · ${formatDurationMs(s)} · ${s.audio.stats?.sample_rate ?? 44100} Hz · ${s.audio.licence}`;
+  const hz = s.audio.stats?.sample_rate;
+  document.getElementById('inspector-sub').textContent = [
+    s.audio.author, formatDurationMs(s), Number.isFinite(hz) && hz > 0 ? `${hz} Hz` : null, s.audio.licence,
+  ].filter(Boolean).join(' · ');
 
   const rateInput = document.getElementById('pad-rate');
   rateInput.value = String(settings.rate);
@@ -433,6 +443,7 @@ function renderPadInspector() {
 
 function renderSequencerLanes() {
   const lanesBox = document.getElementById('seq-lanes');
+  const focusedLane = lanesBox.contains(document.activeElement) ? document.activeElement.dataset.lane : null;
   lanesBox.replaceChildren();
   let activeCount = 0;
 
@@ -445,12 +456,19 @@ function renderSequencerLanes() {
     lanesBox.append(el('button', {
       type: 'button',
       className: `seq-lane-chip${isCurrent ? ' active' : ''}`,
+      'data-lane': pad.sound.id,
+      'aria-pressed': String(isCurrent),
       onClick: () => selectPad(pad.sound.id, { syncCatalog: false }),
     }, [
       el('span', { className: 'lane-key', text: pad.key }),
       el('span', { text: pad.sound.title }),
       el('span', { className: 'lane-count', text: String(armedSteps) }),
     ]));
+  }
+
+  if (focusedLane) {
+    const lane = Array.from(lanesBox.children).find(node => node.dataset.lane === focusedLane);
+    lane?.focus({ preventScroll: true });
   }
 
   if (!activeCount) {
@@ -528,6 +546,20 @@ function syncSequencerPlayButton() {
   btn.classList.toggle('btn-active-loop', engine.seqRunning);
 }
 
+function stopCatalogAudio() {
+  const audio = document.querySelector('#detail-panel audio');
+  if (!audio) return;
+  audio.pause();
+  if (audio.currentTime > 0) audio.currentTime = 0;
+}
+
+function stopAllPlayback() {
+  engine.stopAll();
+  stopCatalogAudio();
+  syncSequencerPlayButton();
+  syncVoiceIndicators();
+}
+
 function wireStudioControls() {
   const masterInput = document.getElementById('master-volume');
   const masterOut = document.getElementById('master-volume-value');
@@ -537,9 +569,20 @@ function wireStudioControls() {
     engine.setMasterVolume(pct / 100);
   });
 
-  document.getElementById('panic-btn').addEventListener('click', () => {
-    engine.stopAll();
-    syncSequencerPlayButton();
+  document.getElementById('panic-btn').addEventListener('click', stopAllPlayback);
+  window.addEventListener('pagehide', stopAllPlayback);
+  const toggle = document.getElementById('shortcut-toggle');
+  const legend = document.getElementById('shortcut-legend');
+  legend.textContent = `${padKeyLegend(state.pads)} · Esc to stop`;
+  toggle.addEventListener('click', () => {
+    state.shortcuts = !state.shortcuts;
+    toggle.setAttribute('aria-pressed', String(state.shortcuts));
+    toggle.textContent = state.shortcuts ? 'Pad keys on' : 'Pad keys off';
+    legend.textContent = state.shortcuts ? `${padKeyLegend(state.pads)} · Esc to stop` : 'Esc to stop';
+    for (const button of document.querySelectorAll('.sfx-trigger')) {
+      if (state.shortcuts) button.setAttribute('aria-keyshortcuts', button.closest('.sfx-pad').dataset.key);
+      else button.removeAttribute('aria-keyshortcuts');
+    }
     syncVoiceIndicators();
   });
 
@@ -563,6 +606,7 @@ function wireStudioControls() {
 
   document.getElementById('pad-stop-btn').addEventListener('click', () => {
     if (state.selectedPadId) engine.stopPad(state.selectedPadId);
+    if (state.selectedId === state.selectedPadId) stopCatalogAudio();
   });
 
   document.getElementById('pad-loop-btn').addEventListener('click', () => {
@@ -581,6 +625,10 @@ function wireStudioControls() {
     state.padSettings.set(state.selectedPadId, fresh);
     engine.updateLivePadSettings(state.selectedPadId, fresh);
     renderPadInspector();
+  });
+
+  document.getElementById('pad-details-btn').addEventListener('click', () => {
+    if (state.selectedPadId) selectSound(state.selectedPadId, { updateHash: true, showDetail: true });
   });
 
   document.getElementById('pad-download-btn').addEventListener('click', () => {
@@ -651,20 +699,20 @@ function wireStudioControls() {
     renderSequencerSteps();
   });
 
-  // Global keyboard shortcuts: 1-9, Q-O trigger pads; Escape stops all.
+  // Escape can stop a loop from a slider or search field. Idle search
+  // fields retain the browser's native Escape behavior.
   window.addEventListener('keydown', (ev) => {
-    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
-    const tag = ev.target?.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || ev.target?.isContentEditable) return;
-
+    if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.isComposing || ev.defaultPrevented) return;
     if (ev.key === 'Escape') {
-      ev.preventDefault();
-      engine.stopAll();
-      syncSequencerPlayButton();
-      syncVoiceIndicators();
+      const nativePlaying = document.querySelector('#detail-panel audio')?.paused === false;
+      if (nativePlaying || engine.seqRunning || engine.activeVoiceCount() || engine.hasPendingTriggers()) {
+        ev.preventDefault();
+        stopAllPlayback();
+      }
       return;
     }
-
+    if (!state.shortcuts || ev.target?.isContentEditable ||
+        ev.target?.matches?.('input, textarea, select, audio, [role="slider"]')) return;
     const mapped = normalizePadKey(ev.key, ev.code);
     if (!mapped) return;
     const pad = state.padByKey.get(mapped);
@@ -866,30 +914,39 @@ function startVisualizerLoop() {
 
 // --- Full 33-Slot Bank & Slot Specification Inspector (preserved contract) ---
 
-function filteredSounds() {
-  if (!state.data) return [];
-  const q = state.query.trim().toLowerCase();
-  return state.data.sounds.filter((s) => {
-    if (state.status !== 'all' && s.status !== state.status) return false;
-    if (state.tier !== 'all' && s.tier !== state.tier) return false;
-    if (state.category !== 'all' && s.category !== state.category) return false;
-    if (q) {
-      const hay = `${s.id} ${s.title} ${s.category} ${s.audio?.author ?? ''}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
+function resetFilters() {
+  Object.assign(state, { query: '', status: 'all', tier: 'all', category: 'all' });
+  document.getElementById('search-input').value = '';
+  renderBank();
 }
 
 function renderBank() {
   const grid = document.getElementById('pad-grid');
   const caption = document.getElementById('bank-caption');
-  const list = filteredSounds();
+  const list = state.data.sounds.filter(sound => matchesCatalog(sound, state));
   grid.replaceChildren();
-  caption.textContent = `Showing ${list.length} of ${state.data.total} pads (${state.data.ready} ready to play, ${state.data.open} open)`;
+  const readyCount = list.filter(s => s.status === 'ready' && s.audio).length;
+  caption.textContent = `Showing ${list.length} of ${state.data.total} pads · ${readyCount} ready · ${list.length - readyCount} open`;
+  for (const chip of document.querySelectorAll('.controls button[data-filter]')) {
+    const selected = state[chip.dataset.filter] === chip.dataset.value;
+    chip.classList.toggle('active', selected);
+    chip.setAttribute('aria-pressed', String(selected));
+  }
+  document.getElementById('reset-filters').disabled = !state.query &&
+    state.status === 'all' && state.tier === 'all' && state.category === 'all';
 
+  // Keep typing silent. If a filter removes the inspected sound, clear
+  // its stale detail without selecting or loading another clip.
+  if (state.selectedId && !list.some(sound => sound.id === state.selectedId)) {
+    if (location.hash === `#${state.selectedId}`) history.replaceState(null, '', location.pathname + location.search);
+    selectSound(null);
+  }
+  // A filter change either brings the linked sound into view or clears it.
+  document.getElementById('outside-filters')?.remove();
   if (!list.length) {
-    grid.append(el('p', { className: 'detail-empty', text: 'No sound pads match the current filters.' }));
+    grid.append(el('div', { className: 'detail-empty', role: 'listitem' }, [
+      el('p', { text: 'No sounds match. Try a shorter title or reset the filters.' }),
+    ]));
     return;
   }
 
@@ -927,7 +984,77 @@ function renderBank() {
   }
 }
 
+function detailNavigation(sound) {
+  // Share only the public site path and sound ID, never a search or query.
+  const link = new URL(siteRoot);
+  link.hash = sound.id;
+  const fallback = el('input', { type: 'text', readOnly: '', hidden: '' });
+  const status = el('span', { className: 'link-status', role: 'status' });
+  let attempt = 0;
+  const copy = async (value, label) => {
+    fallback.hidden = true;
+    try {
+      await navigator.clipboard.writeText(value);
+      status.textContent = `${label} copied`;
+    } catch {
+      if (!status.isConnected) return;
+      status.textContent = 'Copy the selected text';
+      fallback.value = value;
+      fallback.setAttribute('aria-label', label);
+      fallback.hidden = false;
+      fallback.focus();
+      fallback.select();
+    }
+  };
+  const copyLink = el('button', {
+    type: 'button', className: 'chip', id: 'copy-sound-link', text: 'Copy sound link',
+    onClick: () => {
+      attempt++;
+      return copy(link.href, 'Link');
+    },
+  });
+  const copyCredit = sound.status === 'ready' && sound.audio ? el('button', {
+    type: 'button', className: 'chip', id: 'copy-sound-credit', text: 'Copy credit',
+    onClick: async () => {
+      const current = ++attempt;
+      fallback.hidden = true;
+      status.textContent = 'Checking credit…';
+      try {
+        const response = await fetch(new URL('catalog.json', siteRoot));
+        const credit = response.ok && verifiedCredit(sound, await response.json());
+        if (!credit) throw new Error('Missing matching credit');
+        if (current === attempt && status.isConnected) await copy(credit, 'Credit');
+      } catch {
+        if (current === attempt) status.textContent = 'Credit unavailable. Check the published catalog.';
+      }
+    },
+  }) : null;
+  function focusResult() {
+    const target = document.querySelector('#pad-grid .selected') ||
+      document.querySelector('#pad-grid button') || document.getElementById('search-input');
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'center' });
+  }
+  const back = el('button', {
+    type: 'button', className: 'chip', id: 'return-to-results', text: 'Back to sounds', onClick: focusResult,
+  });
+  const outside = matchesCatalog(sound, state) ? null : el('div', {
+    id: 'outside-filters', className: 'detail-summary',
+  }, [
+    el('span', { id: 'filter-note', text: 'This sound is outside your filters.' }),
+    el('button', {
+      type: 'button', className: 'chip', text: 'Reset filters and show in list', 'aria-describedby': 'filter-note',
+      onClick: () => {
+        resetFilters();
+        focusResult();
+      },
+    }),
+  ]);
+  return el('div', { className: 'detail-nav' }, [outside, back, copyLink, copyCredit, status, fallback]);
+}
+
 function renderDetail() {
+  stopCatalogAudio();
   const box = document.getElementById('detail-content');
   const s = state.data?.sounds.find((x) => x.id === state.selectedId);
   if (!s) {
@@ -944,20 +1071,38 @@ function renderDetail() {
       el('span', { className: 'badge', text: s.category }),
     ]),
     el('h2', { tabindex: '-1', text: s.title }),
+    detailNavigation(s),
     el('p', { className: 'detail-summary', text: s.summary }),
   ];
 
   if (ready) {
     const audioUrl = new URL(s.audio.audio_url, siteRoot);
+    const facts = registryFacts(s.audio);
+    const issue = el('div', { className: 'media-issue', hidden: '' }, [
+      el('span', { role: 'status', text: 'Audio unavailable. Check your connection.' }),
+      el('button', {
+        type: 'button', id: 'retry-audio', className: 'chip', text: 'Retry audio',
+        onClick: () => {
+          issue.hidden = true;
+          audioEl.load();
+          audioEl.play().catch(error => {
+            if (error.name !== 'AbortError') issue.hidden = false;
+          });
+        },
+      }),
+    ]);
     const audioEl = el('audio', {
       className: 'audio-native',
       controls: 'controls',
-      preload: 'metadata',
+      // Reading a credit or browsing pads should not fetch a measured WAV.
+      preload: facts.needsMediaDuration ? 'metadata' : 'none',
+      onError: () => { issue.hidden = false; },
+      onPlaying: () => { issue.hidden = true; },
       src: audioUrl,
       'aria-label': `Audio player for ${s.title}`,
     });
     const peaks = s.audio.stats?.waveform;
-    const scrubber = Array.isArray(peaks) && peaks.length ? createScrubber(audioEl, peaks, s.title) : null;
+    const scrubber = Array.isArray(peaks) && peaks.length ? createScrubber(audioEl, peaks, s.title, s.audio.stats?.duration_ms) : null;
     const specRel = s.spectrogram ?? `thumbs/${s.id}-spectrogram.png`;
     const spectrogramImg = el('img', {
       className: 'detail-spectrogram',
@@ -967,10 +1112,9 @@ function renderDetail() {
       height: '128',
       loading: 'lazy',
     });
-    nodes.push(el('div', { className: 'player-card' }, [scrubber, spectrogramImg, audioEl]));
+    nodes.push(el('div', { className: 'player-card' }, [scrubber, spectrogramImg, audioEl, issue]));
 
     // Only numbers the registry measured are listed; a missing one is left out, never guessed.
-    const facts = registryFacts(s.audio);
     const grid = el('dl', { className: 'kv-grid' }, facts.rows.map(factRow));
     nodes.push(grid);
     if (facts.missing.length) {
@@ -1050,16 +1194,21 @@ function showMediaDuration(audio, grid, note, facts) {
   update();
 }
 
-function createScrubber(audio, peaks, title) {
+function createScrubber(audio, peaks, title, measuredMs) {
   const bars = peaks.map((amp) => {
     const bar = el('div', { className: 'scrub-bar', 'aria-hidden': 'true' });
     bar.style.height = `${Math.max(3, Math.round(amp * 66))}px`;
     return bar;
   });
-  const position = () => (audio.duration > 0 ? audio.currentTime / audio.duration : 0);
+  // A measured duration allows silent keyboard positioning before the first
+  // play. Prefer the media clock once the actual file has loaded.
+  const duration = () => Number.isFinite(audio.duration) && audio.duration > 0
+    ? audio.duration : Number.isFinite(measuredMs) && measuredMs > 0 ? measuredMs / 1000 : 0;
+  const position = () => duration() ? Math.min(1, audio.currentTime / duration()) : 0;
   function seek(fraction) {
-    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return false;
-    audio.currentTime = Math.max(0, Math.min(1, fraction)) * audio.duration;
+    if (!duration()) return false;
+    audio.currentTime = Math.max(0, Math.min(1, fraction)) * duration();
+    showPosition();
     return true;
   }
   const scrubBox = el('div', {
@@ -1085,11 +1234,12 @@ function createScrubber(audio, peaks, title) {
       seek(positions[event.key]);
     },
   }, bars);
-  audio.addEventListener('timeupdate', () => {
+  function showPosition() {
     const fraction = position();
     scrubBox.setAttribute('aria-valuenow', String(Math.round(fraction * 100)));
     bars.forEach((bar, i) => bar.classList.toggle('played', i < fraction * bars.length));
-  });
+  }
+  audio.addEventListener('timeupdate', showPosition);
   return scrubBox;
 }
 
@@ -1102,14 +1252,20 @@ function selectSound(id, { updateHash = false, showDetail = false } = {}) {
       pad.setAttribute('aria-pressed', String(selected));
     }
     renderDetail();
-    if (state.padById.has(id) && state.selectedPadId !== id) {
-      selectPad(id, { syncCatalog: false });
-    }
+  }
+  // Reopening the same result can restore its pad after auditioning another.
+  if (state.padById.has(id) && state.selectedPadId !== id) {
+    selectPad(id, { syncCatalog: false });
   }
   if (updateHash && window.location.hash !== `#${id}`) history.replaceState(null, '', `#${id}`);
-  if (showDetail && narrowLayout.matches) {
-    document.querySelector('#detail-panel h2')?.focus({ preventScroll: true });
-    document.getElementById('detail-panel').scrollIntoView({ block: 'start' });
+  if (showDetail) {
+    const panel = document.getElementById('detail-panel');
+    panel.scrollTop = 0;
+    panel.querySelector('h2')?.focus({ preventScroll: true });
+    const top = panel.getBoundingClientRect().top;
+    if (narrowLayout.matches || top < 0 || top > window.innerHeight / 3) {
+      panel.scrollIntoView({ block: 'start' });
+    }
   }
 }
 
@@ -1123,10 +1279,14 @@ function wireCatalogControls() {
     const btn = ev.target.closest('button[data-filter]');
     if (!btn) return;
     state[btn.getAttribute('data-filter')] = btn.getAttribute('data-value');
-    for (const sib of btn.parentElement.querySelectorAll('button[data-filter]')) sib.classList.toggle('active', sib === btn);
     renderBank();
   });
-  document.getElementById('search-input').addEventListener('input', (ev) => {
+  const search = document.getElementById('search-input');
+  document.getElementById('reset-filters').addEventListener('click', () => {
+    resetFilters();
+    search.focus();
+  });
+  search.addEventListener('input', (ev) => {
     state.query = ev.target.value;
     renderBank();
   });
@@ -1144,6 +1304,7 @@ async function boot() {
   document.getElementById('stat-ready').textContent = String(state.data.ready);
   document.getElementById('stat-open').textContent = String(state.data.open);
   document.getElementById('stat-total').textContent = String(state.data.total);
+  document.querySelector('.stats-bar').removeAttribute('aria-busy');
   const kickerEl = document.querySelector('.studio-kicker');
   if (kickerEl) kickerEl.textContent = `Interactive Sampler · ${state.data.ready} Verified Clips`;
   const selectAllBtn = document.getElementById('select-all-btn');
@@ -1167,6 +1328,7 @@ async function boot() {
 
   state.selectedPadId = initialPad;
   renderSoundboard();
+  syncVoiceIndicators();
   loadSequencerPreset(0);
   if (initialPad) selectPad(initialPad, { syncCatalog: false });
 
