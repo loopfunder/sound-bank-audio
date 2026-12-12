@@ -4,6 +4,7 @@
 import { SoundboardEngine } from './pad-engine.js';
 import {
   buildPresetPatterns,
+  catalogFollowsPad,
   clampBpm,
   clampGain,
   clampRate,
@@ -12,6 +13,7 @@ import {
   DEFAULT_BPM,
   formatDurationMs,
   mapReadySoundsToPads,
+  matchesCatalog,
   normalizePadKey,
   padKeyLegend,
   rateToSemitones,
@@ -289,7 +291,8 @@ function selectPad(soundId, { syncCatalog = false } = {}) {
   renderSequencerLanes();
 
   if (syncCatalog && state.selectedId !== soundId) {
-    selectSound(soundId, { updateHash: false, showDetail: false });
+    if (catalogFollowsPad(pad.sound, state, location.hash)) selectSound(soundId);
+    else if (document.querySelector('#detail-panel audio')?.paused === false) stopCatalogAudio();
   }
 }
 
@@ -398,6 +401,8 @@ function renderSoundboard() {
 
 function renderPadInspector() {
   const pad = state.padById.get(state.selectedPadId);
+  const details = document.getElementById('pad-details-btn');
+  details.disabled = !pad;
   if (!pad) return;
   const s = pad.sound;
   const settings = getPadSettings(s.id);
@@ -405,6 +410,7 @@ function renderPadInspector() {
   const stSign = st > 0 ? '+' : '';
 
   document.getElementById('inspector-key').textContent = pad.key;
+  details.setAttribute('aria-label', `Details & credit for ${s.title}`);
   document.getElementById('inspector-id').textContent = s.id;
   document.getElementById('inspector-title').textContent = s.title;
 
@@ -619,6 +625,10 @@ function wireStudioControls() {
     state.padSettings.set(state.selectedPadId, fresh);
     engine.updateLivePadSettings(state.selectedPadId, fresh);
     renderPadInspector();
+  });
+
+  document.getElementById('pad-details-btn').addEventListener('click', () => {
+    if (state.selectedPadId) selectSound(state.selectedPadId, { updateHash: true, showDetail: true });
   });
 
   document.getElementById('pad-download-btn').addEventListener('click', () => {
@@ -904,25 +914,16 @@ function startVisualizerLoop() {
 
 // --- Full 33-Slot Bank & Slot Specification Inspector (preserved contract) ---
 
-function filteredSounds() {
-  if (!state.data) return [];
-  const terms = state.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  return state.data.sounds.filter((s) => {
-    if (state.status !== 'all' && s.status !== state.status) return false;
-    if (state.tier !== 'all' && s.tier !== state.tier) return false;
-    if (state.category !== 'all' && s.category !== state.category) return false;
-    if (terms.length) {
-      const hay = `${s.id} ${s.title} ${s.category} ${s.audio?.author ?? ''}`.toLowerCase();
-      if (!terms.every(term => hay.includes(term))) return false;
-    }
-    return true;
-  });
+function resetFilters() {
+  Object.assign(state, { query: '', status: 'all', tier: 'all', category: 'all' });
+  document.getElementById('search-input').value = '';
+  renderBank();
 }
 
 function renderBank() {
   const grid = document.getElementById('pad-grid');
   const caption = document.getElementById('bank-caption');
-  const list = filteredSounds();
+  const list = state.data.sounds.filter(sound => matchesCatalog(sound, state));
   grid.replaceChildren();
   const readyCount = list.filter(s => s.status === 'ready' && s.audio).length;
   caption.textContent = `Showing ${list.length} of ${state.data.total} pads · ${readyCount} ready · ${list.length - readyCount} open`;
@@ -940,6 +941,8 @@ function renderBank() {
     if (location.hash === `#${state.selectedId}`) history.replaceState(null, '', location.pathname + location.search);
     selectSound(null);
   }
+  // A filter change either brings the linked sound into view or clears it.
+  document.getElementById('outside-filters')?.remove();
   if (!list.length) {
     grid.append(el('div', { className: 'detail-empty', role: 'listitem' }, [
       el('p', { text: 'No sounds match. Try a shorter title or reset the filters.' }),
@@ -1026,16 +1029,28 @@ function detailNavigation(sound) {
       }
     },
   }) : null;
+  function focusResult() {
+    const target = document.querySelector('#pad-grid .selected') ||
+      document.querySelector('#pad-grid button') || document.getElementById('search-input');
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'center' });
+  }
   const back = el('button', {
-    type: 'button', className: 'chip', id: 'return-to-results', text: 'Back to sounds',
-    onClick: () => {
-      const target = document.querySelector('#pad-grid .selected') ||
-        document.querySelector('#pad-grid button') || document.getElementById('search-input');
-      target.focus({ preventScroll: true });
-      target.scrollIntoView({ block: 'center' });
-    },
+    type: 'button', className: 'chip', id: 'return-to-results', text: 'Back to sounds', onClick: focusResult,
   });
-  return el('div', { className: 'detail-nav' }, [back, copyLink, copyCredit, status, fallback]);
+  const outside = matchesCatalog(sound, state) ? null : el('div', {
+    id: 'outside-filters', className: 'detail-summary',
+  }, [
+    el('span', { id: 'filter-note', text: 'This sound is outside your filters.' }),
+    el('button', {
+      type: 'button', className: 'chip', text: 'Reset filters and show in list', 'aria-describedby': 'filter-note',
+      onClick: () => {
+        resetFilters();
+        focusResult();
+      },
+    }),
+  ]);
+  return el('div', { className: 'detail-nav' }, [outside, back, copyLink, copyCredit, status, fallback]);
 }
 
 function renderDetail() {
@@ -1237,9 +1252,10 @@ function selectSound(id, { updateHash = false, showDetail = false } = {}) {
       pad.setAttribute('aria-pressed', String(selected));
     }
     renderDetail();
-    if (state.padById.has(id) && state.selectedPadId !== id) {
-      selectPad(id, { syncCatalog: false });
-    }
+  }
+  // Reopening the same result can restore its pad after auditioning another.
+  if (state.padById.has(id) && state.selectedPadId !== id) {
+    selectPad(id, { syncCatalog: false });
   }
   if (updateHash && window.location.hash !== `#${id}`) history.replaceState(null, '', `#${id}`);
   if (showDetail) {
@@ -1267,9 +1283,7 @@ function wireCatalogControls() {
   });
   const search = document.getElementById('search-input');
   document.getElementById('reset-filters').addEventListener('click', () => {
-    Object.assign(state, { query: '', status: 'all', tier: 'all', category: 'all' });
-    search.value = '';
-    renderBank();
+    resetFilters();
     search.focus();
   });
   search.addEventListener('input', (ev) => {

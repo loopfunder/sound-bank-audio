@@ -54,6 +54,23 @@ export function mapReadySoundsToPads(sounds) {
   }));
 }
 
+// The sampler and the catalog use the same visibility rule.
+export function matchesCatalog(sound, { status, tier, category, query }) {
+  if (status !== 'all' && sound.status !== status) return false;
+  if (tier !== 'all' && sound.tier !== tier) return false;
+  if (category !== 'all' && sound.category !== category) return false;
+  const terms = query.trim().toLowerCase();
+  if (!terms) return true;
+  const text = `${sound.id} ${sound.title} ${sound.category} ${sound.audio?.author ?? ''}`.toLowerCase();
+  return terms.split(/\s+/).every(term => text.includes(term));
+}
+
+export function catalogFollowsPad(sound, catalog, hash) {
+  // A sound link pins its details. Section anchors still allow pad previews.
+  if (catalog.selectedId && hash === `#${catalog.selectedId}`) return false;
+  return matchesCatalog(sound, catalog);
+}
+
 export function padKeyLegend(pads) {
   const rows = [];
   for (const { row, key } of pads) {

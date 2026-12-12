@@ -698,6 +698,7 @@ html, body {
 }
 .link-status { font-size: 0.8rem; color: var(--emerald); }
 .detail-nav .chip { font-size: 0.78rem; padding-inline: 0.56rem; }
+#outside-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0; }
 .detail-nav input {
   width: 100%;
   font: 0.85rem var(--mono);
@@ -790,6 +791,8 @@ html, body {
 
 @media (max-width: 960px) {
   .scope-deck { grid-template-columns: 1fr; }
+  .inspector-actions { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .inspector-actions .btn { min-height: 40px; padding-inline: 0.25rem; }
   .inspector-body { grid-template-columns: 1fr; }
   .soundboard-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .seq-steps { grid-template-columns: repeat(8, minmax(0, 1fr)); }
@@ -855,6 +858,7 @@ html, body {
 }
 
 @media (max-width: 480px) {
+  .inspector-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pad-grid, .kv-grid { grid-template-columns: 1fr; }
   .detail-panel, .player-card { padding: 0.75rem; }
 }

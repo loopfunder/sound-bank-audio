@@ -170,3 +170,32 @@ test('an unknown origin and sample rate stay absent in player facts', async () =
   const { rows } = registryFacts({ licence: 'CC-BY-4.0', author: '~maker', sha256: 'a'.repeat(64) });
   assert.deepEqual(rows.map(row => row.label), ['Crafted by', 'Licence', 'SHA-256']);
 });
+
+const bell = {
+  id: 'a002', status: 'ready', tier: 'standard', category: 'Musical',
+  title: 'Brass Harbor Bell', audio: { author: '~maker' },
+};
+const browsing = { status: 'all', tier: 'all', category: 'all', query: '', selectedId: 'a003' };
+
+test('playing a pad leaves an explicit sound link in place, while section anchors allow preview', async () => {
+  const { catalogFollowsPad } = await import('../src/pad-map.js');
+  assert.equal(catalogFollowsPad(bell, browsing, '#a003'), false);
+  for (const hash of ['', '#catalog', '#sfx-studio']) {
+    assert.equal(catalogFollowsPad(bell, browsing, hash), true);
+  }
+});
+
+test('the sampler follows only visible pads, including when filters leave the detail empty', async () => {
+  const { catalogFollowsPad } = await import('../src/pad-map.js');
+  for (const change of [{ status: 'open' }, { tier: 'starter' }, { category: 'UI' }, { query: 'bell rain' }]) {
+    assert.equal(catalogFollowsPad(bell, { ...browsing, selectedId: null, ...change }, ''), false);
+  }
+  assert.equal(catalogFollowsPad(bell, { ...browsing, query: ' a002  HARBOR ~Maker ' }, ''), true);
+});
+
+test('catalog search keeps open requests searchable without an audio credit', async () => {
+  const { matchesCatalog } = await import('../src/pad-map.js');
+  const request = { id: 'a018', title: 'Heavy Iron Gate Creak', category: 'Mechanical', status: 'open' };
+  assert.equal(matchesCatalog(request, { ...browsing, status: 'open', query: 'MECHANICAL gate' }), true);
+  assert.equal(matchesCatalog(request, { ...browsing, query: 'maker' }), false);
+});
