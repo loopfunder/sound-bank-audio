@@ -1,0 +1,22 @@
+{
+  "format": "loopfunder-asset-manifest-v1",
+  "slot": "a022",
+  "title": "Brass Relief Valve, Pop and Chatter",
+  "licence": "CC-BY-4.0",
+  "provenance": {
+    "origin": "synthesized",
+    "generator": "Procedural brass modes and pressure-driven noise plume (Node, seeded)",
+    "notes": "A small pilot tick, then the brass cap pops at 0.08 s and the plume opens at full pressure. The jet gets quieter and darker as pressure falls, with water droplets spitting through it. From about 1.3 s the disc chatters, then reseats at 1.44 s with a short brass ring. Every layer is synthesized from a fixed seed at 48 kHz, 24-bit stereo, with no recordings or samples. Checked by measurement only (band levels, true peak, mono fold); nobody has listened to it.",
+    "attested_original": true
+  },
+  "assets": [
+    {
+      "role": "primary-audio",
+      "sha256": "8a98a2389803a1f71de652738c56e4fa2779d421180aa0d9faaecd15d0084808",
+      "bytes": 547244,
+      "media_type": "audio/wav",
+      "licence": "CC-BY-4.0",
+      "filename": "a022.wav"
+    }
+  ]
+}
